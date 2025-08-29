@@ -1,0 +1,24 @@
+"0","y.bar <- mean(mydata$Insub, na.rm=TRUE)"
+"0","x.bar <- mean(mydata$Disciplinary, na.rm=TRUE)"
+"0",""
+"0","p <- ggplot(mydata, aes(x=Disciplinary, y=Insub)) + geom_point() + "
+"0","  geom_hline(yintercept = y.bar) + "
+"0","  geom_vline(xintercept = x.bar) + "
+"0","  geom_point() + geom_smooth(col = ""red"")"
+"0","ggExtra::ggMarginal(p, type=""histogram"")"
+"1","[38;5;255m`geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = ""cs"")'[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 666 rows containing non-finite outside the scale range (`stat_smooth()`).[39m
+"
+"1","[38;5;255m`geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = ""cs"")'[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 666 rows containing non-finite outside the scale range (`stat_smooth()`).[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 666 rows containing missing values or values outside the scale range (`geom_point()`).[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 666 rows containing missing values or values outside the scale range (`geom_point()`).[39m
+"

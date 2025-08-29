@@ -1,0 +1,224 @@
+---
+title: "HW 06: Foundations for Inference"
+author: PABLO HERRADOR
+format: pdf
+execute:
+  echo: true
+  warning: false
+  message: false
+header-includes:
+   - \usepackage{ragged2e}
+   - \justifying 
+---
+
+
+# Study Design (IMS Ch 2.5)
+
+
+### 1 Parameters and statistics. 
+
+Identify which value represents the sample mean and which value represents the claimed population mean.
+
+**a. American households spent an average of about $52 in 2007 on Halloween merchandise such as costumes, decorations, and candy. To see if this number had changed, researchers conducted a new survey in 2008 before industry numbers were reported. The survey included 1,500 households and found that average Halloween spending was $58 per household.**\par
+  Here, the sample mean is $58 which is the average spending based on the survey of 1500 households. 
+  On de other hand, the claimed population mean is $52 which represents the average spending for all american households.
+
+
+**b. The average GPA of students in 2001 at a private university was 3.37. A survey on a sample of 203 students from this university yielded an average GPA of 3.59 a decade later.**\par
+  Here the sample mean is 3.37 GPA and the claimed population mean is 3.59 GPA.
+
+
+
+### 6 Stealers, scope of inference. 
+
+In a study of the relationship between socio-economic class and unethical behavior, 129 University of California undergraduates at Berkeley were asked to identify themselves as having low or high social class by comparing themselves to others with the most (least) money, most (least) education, and most (least) respected jobs. They were also presented with a jar of individually wrapped candies and informed that the candies were for children in a nearby laboratory, but that they could take some if they wanted. After completing some unrelated tasks, participants reported the number of candies they had taken. It was found that those who were identified as upper-class took more candy than others. (Piff et al. 2012)
+
+**a. Identify the population of interest and the sample in this study.**\par
+Here, the population of interest consists of all individuals belonging to different socio-economic classes, and the sample is the 129 Berkeley undergraduates.
+
+
+**b. Comment on whether the results of the study can be generalized to the population, and if the findings of the study can be used to establish causal relationships.**\par
+These results cannot be generalized to the population nor do they establish causal relationships for several reasons:
+
+  - As for whether they can be generalized to the population, we are dealing with a sample, not only reduced, but also biased towards a single university. On the other hand, it is the students themselves who determine their socioeconomic position, which produces a bias as it depends on the students' own perception. Furthermore, the laboratory and candy is not a place of study that simulates the conditions in which a person can demonstrate whether they are good or bad. I would say that the thesis proposes an extremely complicated question like the difference between good and evil to try to be answered by whether or not you take the candy from the "poor" children.
+  
+  - Regarding causality, the same question could be asked in reverse order, that is, does the socioeconomic level affect the perception and behavior of individuals with regard to moral standards or those whose moral is "questionable" tend to reach a high socioeconomic class? They are trying to solve a philosophical dilemma, is the man a werewolf by nature? Are the bad people the ones who reach a high socioeconomic level? Or does society corrupt him? Is it money that transforms a person?
+  
+  - Maybe they also did the experiment right before lunchtime and the students were low on sugar which would make them reach for more candy.
+
+
+### 9 Course satisfaction across sections.
+A large college class has 160 students. All 160 students attend the lectures together, but the students are divided into 4 groups, each of 40 students, for lab sections administered by different teaching assistants. The professor wants to conduct a survey about how satisfied the students are with the course, and he believes that the lab section a student is in might affect the student’s overall satisfaction with the course.
+
+**a. What type of study is this?**\par
+This is a observational (survey) study with stratified sampling
+
+
+**b. Suggest a sampling strategy for carrying out this study.**\par
+stratified sampling
+
+
+### 15 Haters are gonna hate, study confirms. 
+A study published in the Journal of Personality and Social Psychology asked a group of 200 randomly sampled participants recruited online using Amazon’s Mechanical Turk to evaluate how they felt about various subjects, such as camping, health care, architecture, taxidermy, crossword puzzles, and Japan in order to measure their attitude towards mostly independent stimuli. Then, they presented the participants with information about a new product: a microwave oven. This microwave oven does not exist, but the participants didn’t know this, and were given three positive and three negative fake reviews. People who reacted positively to the subjects on the dispositional attitude measurement also tended to react positively to the microwave oven, and those who reacted negatively tended to react negatively to it. Researchers concluded that “some people tend to like things, whereas others tend to dislike things, and a more thorough understanding of this tendency will lead to a more thorough understanding of the psychology of attitudes.” (Hepler and Albarracı́n 2013)
+
+**a. What are the cases?**\par
+In this study, we distinguish each of the 200 randomly selected individuals, where each of their responses to the different independent stimuli, along with their response to the microwave based on their perception of the reviews, represents a case.
+
+**b. What is (are) the response variable(s) and explanatory variable(s) in this study?**\par
+The response variable would be a binomial categorical variable indicating whether they like or dislike the microwave, and the explanatory variables would be the set of responses (also binomial categorical variables) to the independent stimuli.
+
+**c. Does the study employ random sampling? Explain. How could they have obtained participants?**\par
+They are not using exactly a random sampling of the total population, as they are randomly selecting from a specific group (those connected to Amazon's Mechanical Turk network), which tends to show similar characteristics, such as a high usage of online platforms and a greater proportion of young people. If, on the other hand, they employed cluster sampling by obtaining data from both this source and population groups from different age brackets (such as surveys in senior residences, surveys in schools, etc.), they could obtain a better sample.
+
+**d. Can we establish a causal link between the explanatory and response variables?**\par
+I believe that a causal relationship between the variables could not be established. I think there are too many factors that could alter the results of the study, such as the person's mood on that day. Furthermore, a sample of 200 people to establish causal relationships between variables that attempt to explain the complexity of emotional responses to such random stimuli is not a sufficient amount.
+
+**e. Can the results of the study be generalized to the population at large?**\par
+Considering the lack of randomness along with the limited population mentioned in the previous sections, I don't believe it is possible to generalize this study to the entire population.
+
+
+
+# Sampling Distribution Theory (IMS Ch 13.1)
+
+Describe what a sampling distribution is, what the central limit theorem states, and what are the technical conditions that must be met to use the normal model for inference. 
+
+
+
+**1. Sampling Distribution**\par
+
+A sampling distribution is a construct of statistical parameters derived from a large number of samples from a total population. For example, if our population is defined by the total number of students at a university, we could take several samples of 50 students each, obtaining the statistical parameters, such as the mean, for each of them. With all these parameters from each sample, we would construct what would be our sampling distribution. This differs from the data distribution in that it uses a set of multiple samples from this group to determine our parameters instead of the entire set. In other words, instead of showing all the observed values (n students), several samples from the same set of n are used. The downside is that they cannot be visualized, but we can use computational methods to obtain the results.\par
+
+"A sampling distribution is contrasted with a data distribution which shows the variability of the observed data values" (ISM).
+
+**2. Central Limit Theorem**\par
+
+When we observe a proportion in a scenario that satisfies the conditions of independence in the observations and a large volume, then the distribution of our sample proportion will appear to follow the shape of the Gaussian bell or normal distribution.
+
+
+**3. Conditions for a normal approximation to provide valid inference**\par
+
+Described above
+
+
+# The Normal Model (IMS 13.2)
+
+::: info
+**R commands for working with the Normal Model**
+
+If $X \sim N(\mu, \sigma^{2})$, and $P$ means "the probability of"
+
+1. you can find $P(X < x)$ using the R command `pnorm(x, mu, sigma)`
+2. you can find $a$ such that $P(X < a) = q$ using the R command `qnorm(q, mu, sigma)`
+:::
+
+
+
+1. **What are the two parameters that govern the shape and location of a Normal distribution? Write the symbol, and what it means in words**
+
+- Mean ($\mu$): It is the center of the data distribution, that is, the value around which the largest amount of data is distributed in our sample.
+
+- Standard Deviation ($\sigma^{2}$): It is the parameter that measures the dispersion of our data, that is, how far our data typically stray from the mean.
+
+
+2. **What does $X \sim N(\mu, \sigma^{2})$ mean in English? What is this type of notation called? (You may have to Google this)** 
+
+his expression indicates that our variable X follows a normal distribution with a given mean $\mu$ and a standard deviation $\sigma^{2}$. It is called distribution notation.
+
+3. **What is a Z score? (in a sentence)**
+
+Number od SD it falls above or bellow the mean. $Z=\frac{x - \mu}{\sigma}$
+
+4. **Example: Head lengths of brushtail possums follow a nearly normal distribution with mean 92.6 mm and standard deviation 3.6 mm. Compute the Z scores for possums with head lengths of 95.4 mm and 85.8 mm.**
+```{r}
+mean = 92.6
+sd = 3.6
+
+l_1 = 95.4 
+l_2 = 85.8
+
+z_1 = (l_1 - mean) / sd
+z_2 = (l_2 - mean) / sd
+
+cat(z_1, z_2)
+```
+
+
+
+5. **What does the area under the Normal distribution correspond to?**
+
+It corresponds to the probability that a variable has of falling into a certain range of values. Thus, the total sum of the area must be 1 (100%).
+
+
+6. **Let $X$ be the head length of a brushtail possum, where $X \sim N(92.6, 3.6^{2})$ Use R to calculate the probability that a possum will have a head length lower than 85mm. That is, find $P(X < 85)$**.
+
+```{r}
+mean=92.6
+sd=3.6
+x=85
+
+P= pnorm(x, mean, sd)
+cat(P,"%")
+```
+
+
+7. **Would you consider it to be unusual if you found a possum with a head smaller than 85mm? Explain your answer.**
+
+
+It would be quite rare, specifically the probability is less than 2%.
+
+8. **Suppose test scores are distributed normally with mean of 115 and standard deviation of 15.**
+
+    a. **Let $X$ be the value of the test scores. Write the distributional notation for X.** 
+    
+  $X \sim N(115, 15^{2})$
+
+    b. **What values bound the middle 75% of test scores? Give a lower and an upper value.**
+    
+```{r}
+mu=115
+sigma=15
+
+lb=qnorm(0.125,mu,sigma)
+ub=qnorm(0.875,mu,sigma)
+
+# Mostrar resultados
+cat(lb,ub)
+```
+
+    c. **What percent of students have test scores less than 83? Show your code and answer**
+    
+```{r}
+pn=pnorm(83,mu,sigma) * 100
+cat(pn,"%")
+```
+
+
+9. **A study found that the mean amount of time cars spent in drive-through of a certain fast-food restaurant was 154.6 seconds. Assume drive-through times are normally distributed with a standard deviation of 27 seconds**
+
+    a. **What is the probability that someone spends more than 230 seconds in the drive through?**
+    
+```{r}
+mu=154.6
+sigma=27
+X=230
+Z=(X - mu) / sigma
+P= (1 - pnorm(Z))*100
+#P2=(1-pnorm(X,mu,sigma))*100
+cat(P,"%")
+```
+    
+    b. **How long do 75% of the cars typically have to wait in the drive through? (That is, what is the 75th percentile?)**
+
+```{r}
+Q=qnorm(0.75, 154.6, 27)
+cat(Q,"seconds")
+```
+
+
+10. **Bonita computed a z-score after receiving the results of her exam in order to compare her results with the rest of the class. Her z-score was 2.1. Interpret her Z score in a sentence.**
+
+
+She is 2.1 times the standard deviation above the class mean, that is, compared to her classmates, Bonita is noticeably better prepared or she belongs to a high social class.
+
+
+    

@@ -1,0 +1,20 @@
+"0","cor(mydata$Disciplinary, mydata$Insub, use = ""pairwise.complete.obs"")"
+"1","[1]"
+"1"," 0.9435503"
+"1","
+"
+"0","ggpubr::ggscatter(mydata, x = ""Disciplinary"", y = ""Insub"","
+"0","   ellipse = TRUE, mean.point = TRUE,"
+"0","   star.plot = TRUE)"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 666 rows containing non-finite outside the scale range (`stat_ellipse()`).[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 666 rows containing non-finite outside the scale range (`stat_mean()`).[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 666 rows containing non-finite outside the scale range (`stat_stars()`).[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 666 rows containing missing values or values outside the scale range (`geom_point()`).[39m
+"

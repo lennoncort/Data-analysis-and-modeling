@@ -1,0 +1,61 @@
+---
+title: "Parental Involvement and School Safety: Assessing the Influence on Crime Reduction in U.S. Educational Institutions"
+format:
+  jasa-pdf:
+    keep-tex: true  
+    journal:
+      blinded: false
+  jasa-html: default
+date: last-modified
+author:
+  - name: Herrador Sanchez de Murga Pablo Manuel
+    acknowledgements: | 
+      The authors gratefully acknowledge _please remember to list all relevant funding sources in the non-anonymized (unblinded) version_.
+    affiliations:
+      - name: University of California, Chico
+        department: Department of Physics
+  - name: Martinez Israel
+    affiliations:
+      - name: University of California, Chico
+        department: Department of Geology
+abstract: |
+  The text of your abstract. 200 or fewer words.
+keywords:
+  - 3 to 6 keywords
+  - that do not appear in the title
+bibliography: bibliography.bib  
+---
+
+## Introduction {#sec-intro}
+
+Schools in America should be a place where students are free to thrive and foster their educational journey. As of late our schools have been contorted into a place where students’ fear for their safety and in the worst cases their lives. This is due to rising violence and crime, efforts to alleviate this have been implemented in varying degrees across the country. Although, with this study we aim to correlate remediation efforts with incident occurrences. The specific remediation tactics we are observing include hard and soft efforts such as parental involvement (soft) and metal detectors (hard). We are analyzing these to compare how the different “solutions” may affect specific crimes or crimes in general to develop the most successful practices and procedures to deal with increasing crime rates in our schools.
+
+There are numerous studies focused on both the factors that contribute to the emergence of criminal behaviors in schools and those that help reduce them, such as “Indicators of School Crime and Safety” (Wang, K., Chen, Y., Zhang, J., and Oudekerk, B.A., 2020), a work that is part of the literary context of our study.
+
+Regarding the effect of family presence in educational institutions, studies like “Crime, Violence, Discipline, and Safety in U.S. Public Schools” (Diliberti, M., Jackson, M., Correa, S., and Padgett, Z., 2019) or “Parental Involvement vs. Parental Engagement” (E. Casey, 2023) delve into the role families play in the school environment and how positive or negative behavior within that community affects the emergence of criminal behaviors.
+
+The study “School Delinquency and School Commitment” conducted by Jenkins, P.H. in 1995 presents an extensive quantitative analysis with very positive results regarding the question of whether proactive family behavior in educational institutions helps prevent criminal behaviors. However, this work may be outdated as it uses data that is over 30 years old. This implies both a completely different social context from the current one and the presence (or absence) of measures that are currently not in place (or are present).
+
+## Study Design and Data collection {#sec-meth}
+
+This study aims to analyze the presence of violence in schools through variables related to two main aspects. The first involves the intervention of families in schools through various means, and the second focuses on security aspects in schools, either in the form of infrastructure or through human capital (training for students and teachers, hiring security personnel, etc.). The objective is to observe how the implementation of these measures or positive parental involvement in schools may reduce the occurrence of violent behaviors.
+
+Thus, this work seeks to answer the following questions:
+
+-   How does parental involvement in schools affect student crime rates?
+
+-   Are there positive (where remediation efforts do the opposite) correlations between school crime remediation efforts and school crime rates?
+
+-   What remediation efforts have the greatest effect on the decline of school crime?
+
+To answer these questions, a dataset has been used, drawn from surveys conducted by the National Center for Education Statistics (NCES), which aggregates information from U.S. schools. These surveys contain a wealth of variables related to school crime, intervention efforts, and student behavior.
+
+For the purposes of this study, over 500 variables from the NCES repository have been filtered to focus only on those relevant to the research objectives. This repository, provided by Dr. Robin Donatello, includes data on criminal incidents in schools (e.g., school shootings, homicides, sexual harassment) and school policies or efforts (e.g., parental involvement programs and metal detectors).
+
+The dependent variables in the study include direct measures of criminal actions, such as school shootings, deaths from homicides, and student bullying. The independent variables focus on the factors hypothesized to influence these outcomes, such as parental involvement (e.g., parent volunteers at school, parental complaints limiting efforts) and the presence of crime prevention measures, such as security infrastructure (metal detectors, school resource officers).In our set of variables, we find several types that can be summarized as follows:
+
+-   Independent categorical variables such as 'Provide training/assistance to parents' and 'Program involves parents at school'; or dependent variables such as 'Any school deaths from homicides' and 'School shooting incidents'; the set of responses corresponds to dichotomous questions of yes (1) or no (0).
+
+-   Dependent variables such as 'How often student acts of disrespect for teachers—not verbal abuse' and 'How often widespread disorder in classrooms', etc. These correspond to the group of frequency questions divided into 5 points, which are: 'Happens daily (5)', 'Happens at least once a week (4)', 'Happens at least once a month (3)', 'Happens on occasion (2)', 'Never happens (1)'.
+
+-   On the other hand, we have ordinal categorical variables or percentage categories that allow us to classify data into specific ranges given by: '0-25%','26-50%', '51-75%', and '76-100%' and 'school does not offer'. These are identified with a scale of numerical values from 1 to 5 starting with the first percentage range. Among these variables, we find 'Parent volunteers at school', 'Parent participates in subject-area events', 'Parent participates in parent-teacher conference', etc."

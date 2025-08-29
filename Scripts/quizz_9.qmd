@@ -1,0 +1,29 @@
+---
+title: "Linear Regression Modeling"
+author: "Pablo Herrador"
+format: html
+editor: visual
+---
+
+```{r}
+library(ggplot2)
+library(performance)
+library(qqplotr)
+
+pen <- palmerpenguins::penguins
+```
+
+```{r}
+pen.model <- lm(body_mass_g ~ flipper_length_mm, data = pen)
+summary(pen.model)
+```
+
+```{r}
+pen.model_2 <- lm(bill_depth_mm ~ bill_length_mm, data = pen)
+summary(pen.model_2)
+```
+
+```{r}
+plot(check_normality(pen.model_2), type="density")
+plot(check_normality(pen.model_2), type="qq")
+```

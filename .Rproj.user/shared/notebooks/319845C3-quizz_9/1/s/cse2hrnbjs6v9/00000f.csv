@@ -1,0 +1,13 @@
+"0","library(ggplot2)"
+"0","library(performance)"
+"0","library(qqplotr)"
+"2","
+Adjuntando el paquete: ‘qqplotr’
+
+"
+"2","The following objects are masked from ‘package:ggplot2’:
+
+    stat_qq_line, StatQqLine
+
+"
+"0","pen <- palmerpenguins::penguins"

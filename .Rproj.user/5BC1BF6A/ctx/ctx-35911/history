@@ -1,0 +1,512 @@
+data <- load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+label <- clean %>%
+mutate(Participation = factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c("0-25%", "26-50%","51-75%","76-100%","school does not offer"))) %>%
+mutate(FormalProcess = factor(C0190, levels = c(1, 0), labels = c("Yes", "No"))) %>%
+mutate(Disciplinary = SSOCS08$DISINS08)
+table(label$FormalProcess,label$Participation)
+table(label$FormalProcess,label$Participation) |>
+prop.table(margin=2) |> round(2)
+label %>%
+select(Participation,FormalProcess) %>%
+tbl_summary(by = "Participation")
+plot_xtab(label$Participation, grp=label$FormalProcess,
+margin = "row", show.total = FALSE)
+table(label$Participation,label$FormalProcess)
+table(label$Participation,label$FormalProcess) |>
+prop.table(margin=2) |> round(2)
+label %>%
+select(Participation,FormalProcess) %>%
+tbl_summary(by = "FormalProcess")
+plot_xtab(label$FormalProcess, grp=label$Participation,
+margin = "row", show.total = FALSE)
+# put your code to create the summary table or statistics here
+label<- label %>%
+rename(Insub=C0508)
+label %>%
+group_by(Participation) %>%
+summarize(n=n(),
+mean   = mean(Insub, na.rm = TRUE),
+median = median(Insub, na.rm = TRUE),
+sd     = sd(Insub, na.rm = TRUE),
+IQR    = IQR(Insub, na.rm = TRUE))
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(label$Insub, 0.25, na.rm = TRUE)
+Q3 <- quantile(label$Insub, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+# Define the limits for the outliers
+lower_bound <- Q1 - 1.5 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+# Filter the outliers
+label <- label %>%
+filter(Insub >= lower_bound & Insub <= upper_bound)
+#Summarize data
+label %>%
+group_by(Participation) %>%
+summarize(n=n(),
+mean   = mean(Insub, na.rm = TRUE),
+median = median(Insub, na.rm = TRUE),
+sd     = sd(Insub, na.rm = TRUE),
+IQR    = IQR(Insub, na.rm = TRUE))
+#Side by side boxplots
+ggviolin(label,
+x="Participation", y = "Insub",
+color = "Participation", add = c("mean", "boxplot"))
+ggplot(label, aes(x=Insub, y=Participation, fill=Participation)) +
+stat_slab(alpha=.5, justification = 0) +
+geom_boxplot(width = .2,  outlier.shape = NA) +
+geom_jitter(alpha = 0.5, height = 0.05) +
+stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+theme_bw() +
+labs(x="Insub", y = "Participation") +
+theme(legend.position = "none")
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(label$Disciplinary, 0.25, na.rm = TRUE)
+Q3 <- quantile(label$Disciplinary, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+# Define the limits for the outliers
+lower_bound <- Q1 - 1.5 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+# Filter the outliers
+label <- label %>%
+filter(Disciplinary >= lower_bound & Disciplinary <= upper_bound)
+summary(label$Disciplinary)
+hist(label$Disciplinary)
+boxplot(label$Disciplinary)
+cor(label$Disciplinary, label$Insub,
+use="pairwise.complete.obs")
+ggscatter(label,
+x="Insub", y = "Disciplinary",
+add = "loess", conf.int = TRUE)
+data <- load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+#load data
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+#libraries
+library(ggplot2);
+library(dplyr);
+library(knitr);
+library(ggdist);
+library(scales);
+library(gridExtra);
+library(sjPlot);
+library(gtsummary);
+library(ggpubr);
+library(kableExtra);
+#formatting
+knitr::opts_chunk$set(echo = TRUE, warning=FALSE, message=FALSE)
+#load data
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(label$Insub, 0.25, na.rm = TRUE)
+# Load libraries
+library(tidyverse)
+library(here)
+# Read in the data
+raw <- load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+# Select only the variables that I am interested in
+mydata  <- SSOCS08 %>% select(C0190,C0196,C0510,C0508,C0534)
+# use the class() or str() function to identify the data type
+class(mydata$C0190)
+str(mydata$C0190)
+# create a table() of the data to check for out of range variables
+mydata$C0190_cat <- factor(mydata$C0190, labels=c("yes", "no"))
+table(mydata$C0190, mydata$C0190_cat, useNA="always")
+hist(mydata$C0190)
+library(dplyr)
+library(sjPlot)
+mydata <- mydata %>%
+mutate(C0190 = ifelse(C0190 == 2, 0, C0190)) #QUESTION WHY 45 DOESNT WORK FOR
+# 50 WITHOUT
+mydata %>%
+#mutate(mydata$C0190 = ifelse(C0190 == 2, 0, C0190))
+mutate(C0190 = factor(C0190, levels = c(1, 0), labels = c("Yes", "No"))) %>%
+ggplot(aes(x = C0190)) +
+geom_bar(fill = "lightblue", color = "black") +
+labs(x = "Response", y = "Frequency", title = "Distribution of Yes and No")
+table(mydata$C0190, mydata$C0190_cat, useNA="always")
+mydata %>%
+mutate(C0190 = factor(C0190, levels = c(1, 0), labels = c("Yes", "No"))) %>%
+sjPlot::plot_frq(C0190)+xlab("response")
+# use the class() or str() function to identify the data type
+class(mydata$C0196)
+str(mydata$C0196)
+# create a table() of the data to check for out of range variables
+mydata$C0196_cat <- factor(mydata$C0196,labels=c("0-25%","26-50%","51-75%",
+"76-100%","school does not offer"))
+table(mydata$C0196, mydata$C0196_cat, useNA="always")
+hist(mydata$C0196)
+boxplot(mydata$C0196)
+# use the class() or str() function to identify the data type
+class(mydata$C0508)
+str(mydata$C0508)
+# create a summary() of the data to check for out of range variables
+summary(mydata$C0508)
+# create a hist() histogram of the data to check for severe skewness
+hist(mydata$C0508)
+boxplot(mydata$C0508)
+# Load necessary libraries
+library(dplyr)
+# Suppose your numeric variable is mydata$C0508
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(mydata$C0508, 0.25, na.rm = TRUE)
+Q3 <- quantile(mydata$C0508, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+# Filter the outliers
+mydata_no_outliers <- mydata %>%
+filter(C0508 >= lower_bound & C0508 <= upper_bound)
+# Verify the number of data points before and after filtering
+original_count <- nrow(mydata)  # Original number of data points
+filtered_count <- nrow(mydata_no_outliers)  # Number of data points after
+#filtering
+# Show results
+cat("Original number of data points:", original_count, "\n")
+cat("Number of data points after filtering outliers:", filtered_count, "\n")
+# Create histograms to compare before and after filtering
+par(mfrow = c(1, 2))  # Set up to display two plots
+hist(mydata$C0508, main = "Before Filtering Outliers", xlab = "C0508",
+col = "lightblue", border = "black")
+hist(mydata_no_outliers$C0508, main = "After Filtering Outliers",
+xlab = "C0508", col = "lightblue", border = "black")
+# use the class() or str() function to identify the data type
+class(mydata$C0510)
+str(mydata$C0510)
+# create a summary() of the data to check for out of range variables
+summary(mydata$C0510)
+# create a hist() histogram of the data to check for severe skewness
+hist(mydata$C0510)
+boxplot(mydata$C0510)
+# Count the number of values equal to 0
+count_zeros <- sum(mydata$C0510 == 0, na.rm = TRUE)
+# Count the number of values not equal to 0
+count_nonzeros <- sum(mydata$C0510 != 0, na.rm = TRUE)
+# Print the results
+cat("Number of values equal to 0:", count_zeros, "\n")
+cat("Number of values not equal to 0:", count_nonzeros, "\n")
+# create a summary() of the data to check for out of range variables
+summary(mydata$C0534)
+# create a hist() histogram of the data to check for severe skewness
+hist(mydata$C0534)
+boxplot(mydata$C0534)
+clean <- mydata %>%
+select(C0190,C0196,C0510,C0508,C0534)
+save(clean, file=here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+# Load libraries
+library(tidyverse)
+library(here)
+# Read in the data
+raw <- load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+# Select only the variables that I am interested in
+mydata  <- SSOCS08 %>% select(C0190,C0196,C0510,C0508)
+# use the class() or str() function to identify the data type
+class(mydata$C0190)
+str(mydata$C0190)
+# create a table() of the data to check for out of range variables
+mydata$C0190_cat <- factor(mydata$C0190, labels=c("yes", "no"))
+table(mydata$C0190, mydata$C0190_cat, useNA="always")
+hist(mydata$C0190)
+mydata %>%
+mutate(C0190 = factor(C0190, levels = c(1, 0), labels = c("Yes", "No"))) %>%
+ggplot(aes(x = C0190)) +
+geom_bar(fill = "lightblue", color = "black") +
+labs(x = "Response", y = "Frequency", title = "Distribution of Yes and No")
+# use the class() or str() function to identify the data type
+class(mydata$C0196)
+str(mydata$C0196)
+# create a table() of the data to check for out of range variables
+mydata$C0196_cat <- factor(mydata$C0196,labels=c("0-25%","26-50%","51-75%",
+"76-100%","school does not offer"))
+table(mydata$C0196, mydata$C0196_cat, useNA="always")
+hist(mydata$C0196)
+boxplot(mydata$C0196)
+# use the class() or str() function to identify the data type
+class(mydata$C0508)
+str(mydata$C0508)
+# create a summary() of the data to check for out of range variables
+summary(mydata$C0508)
+# create a hist() histogram of the data to check for severe skewness
+hist(mydata$C0508)
+boxplot(mydata$C0508)
+# Load necessary libraries
+library(dplyr)
+# Suppose your numeric variable is mydata$C0508
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(mydata$C0508, 0.25, na.rm = TRUE)
+Q3 <- quantile(mydata$C0508, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+# Define the limits for the outliers
+lower_bound <- Q1 - 1.5 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+# Filter the outliers
+mydata_no_outliers <- mydata %>%
+filter(C0508 >= lower_bound & C0508 <= upper_bound)
+# Verify the number of data points before and after filtering
+original_count <- nrow(mydata)  # Original number of data points
+filtered_count <- nrow(mydata_no_outliers)  # Number of data points after
+#filtering
+# Show results
+cat("Original number of data points:", original_count, "\n")
+cat("Number of data points after filtering outliers:", filtered_count, "\n")
+# Create histograms to compare before and after filtering
+par(mfrow = c(1, 2))  # Set up to display two plots
+hist(mydata$C0508, main = "Before Filtering Outliers", xlab = "C0508",
+col = "lightblue", border = "black")
+hist(mydata_no_outliers$C0508, main = "After Filtering Outliers",
+xlab = "C0508", col = "lightblue", border = "black")
+# use the class() or str() function to identify the data type
+class(mydata$C0510)
+str(mydata$C0510)
+# create a summary() of the data to check for out of range variables
+summary(mydata$C0510)
+# create a hist() histogram of the data to check for severe skewness
+hist(mydata$C0510)
+boxplot(mydata$C0510)
+# Count the number of values equal to 0
+count_zeros <- sum(mydata$C0510 == 0, na.rm = TRUE)
+# Count the number of values not equal to 0
+count_nonzeros <- sum(mydata$C0510 != 0, na.rm = TRUE)
+# Print the results
+cat("Number of values equal to 0:", count_zeros, "\n")
+cat("Number of values not equal to 0:", count_nonzeros, "\n")
+clean <- mydata %>%
+select(C0190,C0196,C0510,C0508)
+save(clean, file=here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+knitr::opts_chunk$set(echo = TRUE, warning=FALSE, message=FALSE)
+# Load libraries
+library(sjPlot);
+library(ggplot2);
+library(ggpubr);
+library(here);
+library(dplyr);
+# Import data
+cl_data <- load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+summary(clean)
+# put your code to create the summary table, statistics, and plot here.
+summary(clean$C0508)
+hist(clean$C0508)
+boxplot(clean$C0508)
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(clean$C0508, 0.25, na.rm = TRUE)
+Q3 <- quantile(clean$C0508, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+# Filter the outliers
+mydata_no_outliers <- clean %>%
+filter(C0508 >= lower_bound & C0508 <= upper_bound)
+# Verify the number of data points before and after filtering
+original_count <- nrow(clean)  # Original number of data points
+filtered_count <- nrow(mydata_no_outliers)  # Number of data points after
+#filtering
+# Show results
+cat("Original number of data points:", original_count, "\n")
+cat("Number of data points after filtering outliers:", filtered_count, "\n")
+# Create histograms to compare before and after filtering
+par(mfrow = c(1, 2))  # Set up to display two plots
+hist(clean$C0508, main = "Before Filtering Outliers", xlab = "C0508",
+col = "lightblue", border = "black")
+hist(mydata_no_outliers$C0508, main = "After Filtering Outliers",
+xlab = "C0508", col = "lightblue", border = "black")
+gghistogram(mydata_no_outliers, x = "C0508",
+add = "mean",
+fill = "skyblue",
+add_density = TRUE,
+xlab = "C0508",
+title = "After Filtering Outliers") +
+ggtitle("Insubordination´s Distribution")
+summary(mydata_no_outliers$C0508)
+summary(clean$C0510)
+hist(clean$C0510)
+boxplot(clean$C0510)
+# Count the number of values equal to 0
+count_zeros <- sum(clean$C0510 == 0, na.rm = TRUE)
+# Count the number of values not equal to 0
+count_nonzeros <- sum(clean$C0510 != 0, na.rm = TRUE)
+# Print the results
+cat("Number of values equal to 0:", count_zeros, "\n")
+cat("Number of values not equal to 0:", count_nonzeros, "\n")
+table(clean$C0190, useNA="always")
+summary(clean$C0190)
+clean %>%
+mutate(C0190 = factor(C0190, levels = c(1, 0), labels = c("Yes", "No"))) %>%
+sjPlot::plot_frq(C0190)+
+ylab("Frequency") +
+ggtitle("Distribution of C0190 Responses")
+table(clean$C0196, useNA="always")
+clean %>%
+mutate(C0196 = factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c("0-25%", "26-50%","51-75%","76-100%","school does not offer"))) %>%
+sjPlot::plot_frq(C0196)+xlab("response")+
+ylab("Frequency") +
+ggtitle("Distribution of Participations Responses")
+summary(clean$C0196)
+boxplot(clean$C0196)
+gghistogram(mydata_no_outliers, x = "C0508",
+add = "mean",
+fill = "skyblue",
+add_density = TRUE,
+xlab = "Insubordinations Cases",
+ylab = "Numer of Schools"
+title = "After Filtering Outliers") +
+gghistogram(mydata_no_outliers, x = "C0508",
+add = "mean",
+fill = "skyblue",
+add_density = TRUE,
+xlab = "Insubordinations Cases",
+ylab = "Number of Schools",
+title = "After Filtering Outliers") +
+ggtitle("Insubordination´s Distribution")
+summary(mydata_no_outliers$C0508)
+table(clean$C0196, useNA="always")
+clean %>%
+mutate(C0196 = factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c("0-25%", "26-50%","51-75%","76-100%","school does not offer"))) %>%
+sjPlot::plot_frq(C0196)+
+ylab("Frequency") +
+ggtitle("Distribution of Participations Responses")
+summary(clean$C0196)
+boxplot(clean$C0196)
+table(clean$C0196, useNA="always")
+clean %>%
+mutate(C0196 = factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c("0-25%", "26-50%","51-75%","76-100%","school does not offer"))) %>%
+sjPlot::plot_frq(C0196)+xlab(" ")+
+ylab("Frequency") +
+ggtitle("Distribution of Participations Responses")
+summary(clean$C0196)
+boxplot(clean$C0196)
+#libraries
+library(ggplot2);
+library(dplyr);
+library(knitr);
+library(ggdist);
+library(scales);
+library(gridExtra);
+library(sjPlot);
+library(gtsummary);
+library(ggpubr);
+library(kableExtra);
+#formatting
+knitr::opts_chunk$set(echo = TRUE, warning=FALSE, message=FALSE)
+#load data
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+label <- clean %>%
+mutate(Participation = factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c("0-25%", "26-50%","51-75%","76-100%","school does not offer"))) %>%
+mutate(FormalProcess = factor(C0190, levels = c(1, 0), labels = c("Yes", "No"))) %>%
+mutate(Disciplinary = SSOCS08$DISINS08)
+table(label$FormalProcess,label$Participation)
+table(label$FormalProcess,label$Participation) |>
+prop.table(margin=2) |> round(2)
+label %>%
+select(Participation,FormalProcess) %>%
+tbl_summary(by = "Participation")
+plot_xtab(label$Participation, grp=label$FormalProcess,
+margin = "row", show.total = FALSE)
+table(label$Participation,label$FormalProcess)
+table(label$Participation,label$FormalProcess) |>
+prop.table(margin=2) |> round(2)
+label %>%
+select(Participation,FormalProcess) %>%
+tbl_summary(by = "FormalProcess")
+plot_xtab(label$FormalProcess, grp=label$Participation,
+margin = "row", show.total = FALSE)
+# put your code to create the summary table or statistics here
+label<- label %>%
+rename(Insub=C0508)
+label %>%
+group_by(Participation) %>%
+summarize(n=n(),
+mean   = mean(Insub, na.rm = TRUE),
+median = median(Insub, na.rm = TRUE),
+sd     = sd(Insub, na.rm = TRUE),
+IQR    = IQR(Insub, na.rm = TRUE))
+#Side by side boxplots
+ggviolin(label,
+x="Participation", y = "Insub",
+color = "Participation", add = c("mean", "boxplot"))
+ggplot(label, aes(x=Insub, y=Participation, fill=Participation)) +
+stat_slab(alpha=.5, justification = 0) +
+geom_boxplot(width = .2,  outlier.shape = NA) +
+geom_jitter(alpha = 0.5, height = 0.05) +
+stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+theme_bw() +
+labs(x="Insub", y = "Participation") +
+theme(legend.position = "none")
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(label$Insub, 0.25, na.rm = TRUE)
+Q3 <- quantile(label$Insub, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+# Filter the outliers
+mydata_no_outliers <- label %>%
+filter(Insub >= lower_bound & Insub <= upper_bound)
+ggviolin(mydata_no_outliers,
+x="Participation", y = "Insub",
+color = "Participation", add = c("mean", "boxplot"))
+ggplot(mydata_no_outliers, aes(x=Insub, y=Participation, fill=Participation)) +
+stat_slab(alpha=.5, justification = 0) +
+geom_boxplot(width = .2,  outlier.shape = NA) +
+geom_jitter(alpha = 0.5, height = 0.05) +
+stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+theme_bw() +
+labs(x="Insub", y = "Participation") +
+theme(legend.position = "none")
+cor(label$Disciplinary, label$Insub,
+use="pairwise.complete.obs")
+ggscatter(label,
+x="Insub", y = "Disciplinary",
+add = "loess", conf.int = TRUE)
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(label$Insub, 0.25, na.rm = TRUE)
+Q3 <- quantile(label$Insub, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+# Filter the outliers
+mydata_no_outliers <- label %>%
+filter(Insub >= lower_bound & Insub <= upper_bound)
+ggviolin(mydata_no_outliers,
+x="Participation", y = "Insub",
+color = "Participation", add = c("mean", "boxplot"))
+ggplot(mydata_no_outliers, aes(x=Insub, y=Participation, fill=Participation)) +
+stat_slab(alpha=.5, justification = 0) +
+geom_boxplot(width = .2,  outlier.shape = NA) +
+geom_jitter(alpha = 0.5, height = 0.05) +
+stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+theme_bw() +
+labs(x="Insub", y = "Participation") +
+theme(legend.position = "none")
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(label$Insub, 0.25, na.rm = TRUE)
+Q3 <- quantile(label$Insub, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+# Filter the outliers
+mydata_no_outliers <- label %>%
+filter(Insub >= lower_bound & Insub <= upper_bound)
+ggviolin(mydata_no_outliers,
+x="Participation", y = "Insub",
+color = "Participation", add = c("mean", "boxplot"))
+ggplot(mydata_no_outliers, aes(x=Insub, y=Participation, fill=Participation)) +
+stat_slab(alpha=.5, justification = 0) +
+geom_boxplot(width = .2,  outlier.shape = NA) +
+geom_jitter(alpha = 0.5, height = 0.05) +
+stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+ggtitle("Insubordinations ~ Participations") +
+theme_bw() +
+labs(x="Insub", y = "Participation") +
+theme(legend.position = "none")
+ggscatter(label,
+x="Disciplinary", y = "Insub",
+add = "loess", conf.int = TRUE)
+ggscatter(label,
+x="Disciplinary", y = "Insub",
+add = "loess", conf.int = TRUE,
+title = "Insubordinations ~ Disciplinary")
+quarto use template quarto-journals/jasa

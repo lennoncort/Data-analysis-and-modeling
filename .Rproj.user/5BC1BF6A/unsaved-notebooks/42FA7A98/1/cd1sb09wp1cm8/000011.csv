@@ -1,0 +1,4 @@
+"0","sjPlot::plot_frq(mydata$Program)+"
+"0","  xlab("""") +"
+"0","  ylab(""Frequency"") + "
+"0","  ggtitle(""Distribution of Program Responses"")"

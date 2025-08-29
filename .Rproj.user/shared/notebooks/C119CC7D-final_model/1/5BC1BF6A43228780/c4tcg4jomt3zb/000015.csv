@@ -1,0 +1,3 @@
+"0","#summary(model_c)"
+"0","#tidy(model_c)"
+"0","tbl_regression(model_c, intercept = TRUE)"

@@ -1,0 +1,144 @@
+---
+title: "Univariate Graphing Assignment"
+author: "Pablo"
+from: markdown+emoji
+format: 
+  pdf:
+    highlight-style: a11y
+    theme: 
+      light: flatly
+      dark: darkly
+    highlight: pygments
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning=FALSE, message=FALSE)
+```
+
+```{r}
+# Load libraries
+library(sjPlot); 
+library(ggplot2);
+library(ggpubr);
+library(here);
+library(dplyr);
+
+# Import data
+cl_data <- load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+summary(clean)
+```
+
+# C0508:Nuber of students involved in insubordination-total
+> This is a quantitative variable that measures the number of students involved in insubordination behaviors.
+
+```{r}
+# put your code to create the summary table, statistics, and plot here.
+summary(clean$C0508)
+hist(clean$C0508)
+boxplot(clean$C0508)
+```
+> All data of the varaible seems to be in a good format. The problem that I found here is that there are a lot of outliers, as we can see in the boxplot.So I asked to my good friend ChatGPT what I could do to solve that. It give me a code that use the method IQR (interquartile range).This method is based on calculating the interquartile range (IQR), which is the difference between the third quartile (Q3) and the first quartile (Q1). Outliers are then defined as values that lie beyond 1.5 times the IQR below the first quartile or above the third quartile.
+
+```{r}
+
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(clean$C0508, 0.25, na.rm = TRUE)
+Q3 <- quantile(clean$C0508, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+
+# Filter the outliers
+mydata_no_outliers <- clean %>%
+  filter(C0508 >= lower_bound & C0508 <= upper_bound)
+
+# Verify the number of data points before and after filtering
+original_count <- nrow(clean)  # Original number of data points
+filtered_count <- nrow(mydata_no_outliers)  # Number of data points after 
+#filtering
+
+# Show results
+cat("Original number of data points:", original_count, "\n")
+cat("Number of data points after filtering outliers:", filtered_count, "\n")
+
+# Create histograms to compare before and after filtering
+par(mfrow = c(1, 2))  # Set up to display two plots
+hist(clean$C0508, main = "Before Filtering Outliers", xlab = "C0508", 
+     col = "lightblue", border = "black")
+hist(mydata_no_outliers$C0508, main = "After Filtering Outliers", 
+     xlab = "C0508", col = "lightblue", border = "black")
+```
+```{r}
+gghistogram(mydata_no_outliers, x = "C0508", 
+             add = "mean", 
+             fill = "skyblue", 
+             add_density = TRUE, 
+             xlab = "Insubordinations Cases",
+             ylab = "Number of Schools",
+             title = "After Filtering Outliers") +
+  ggtitle("Insubordination´s Distribution")
+summary(mydata_no_outliers$C0508)
+```
+> In this chart, where the mean is represented (28 students, Q3), the bulk of the data is skewed to the left of the graph.
+
+
+# C0510:number of removals for insubordination
+> This is a quantitative variable that measures the number of students that have been removal for  insubordination behaviors.
+
+```{r}
+summary(clean$C0510)
+hist(clean$C0510)
+boxplot(clean$C0510)
+```
+
+>I have noticed that the value of the mean of this varaible is aroun 0. This is telling me that most of the values of this varaibles are equal to 0. In this case, my variable would not be useful, as it provides little information for my study. As the concept of information entropy suggests, the more probable an event is, the less information it provides to the system. To be sure, I will ask R to return the number of values equal to zero and the number of values different from zero. Based on this, I will confirm the information provided by the `str()` function and decide whether to disregard this variable.
+
+>This code has been provided by ChatGPT answering to the question 
+"give me a code that counts the number of values o my variable that are equal 
+to zero and the opposite"
+
+```{r}
+# Count the number of values equal to 0
+count_zeros <- sum(clean$C0510 == 0, na.rm = TRUE)
+
+# Count the number of values not equal to 0
+count_nonzeros <- sum(clean$C0510 != 0, na.rm = TRUE)
+
+# Print the results
+cat("Number of values equal to 0:", count_zeros, "\n")
+cat("Number of values not equal to 0:", count_nonzeros, "\n")
+```
+
+# C0190:Formal process to obtain parental input
+> This is a cathegorical dichotomous variable where the output answer can be yes=1 or no=0
+
+```{r}
+table(clean$C0190, useNA="always")
+summary(clean$C0190)
+clean %>%
+mutate(C0190 = factor(C0190, levels = c(1, 0), labels = c("Yes", "No"))) %>%
+sjPlot::plot_frq(C0190)+
+  ylab("Frequency") + 
+  ggtitle("Distribution of C0190 Responses")
+```
+> In the chart, we can see that parental input is requested through a formal process only 57% (1467) of the time.
+
+# C0196:Parent participates in open house or back to school night
+> This is an ordinal categorical variable that classifies data into specific ranges given by: '0-25%', '26-50%', '51-75%', and '76-100%' and 'school does not offer'. These are identified with a scale of numerical values from 1 to 5 starting with the first percentage range.
+
+```{r}
+table(clean$C0196, useNA="always")
+
+clean %>% 
+mutate(C0196 = factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c("0-25%", "26-50%","51-75%","76-100%","school does not offer"))) %>%
+sjPlot::plot_frq(C0196)+xlab(" ")+
+  ylab("Frequency") + 
+  ggtitle("Distribution of Participations Responses") 
+summary(clean$C0196)
+boxplot(clean$C0196)
+
+```
+> It can be observed that in 888 schools (35% of the total), 75% to 100% of parents participate in school meetings, either at open houses or in schools. In 816 schools (32% of the total), 50% to 75% of parents participate in the meetings; in 613 schools (24% of the total), 25% to 50% of parents participate; and finally, in 190 schools (7% of the total), between 0% and 25% of parents attend the meetings. The remaining 53 schools (2% of the total) do not offer this data.

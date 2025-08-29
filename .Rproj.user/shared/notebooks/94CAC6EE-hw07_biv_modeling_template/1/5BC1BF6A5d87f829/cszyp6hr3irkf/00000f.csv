@@ -1,0 +1,55 @@
+"0","library(ggplot2); "
+"0","library(dplyr); "
+"2","
+Adjuntando el paquete: ‘dplyr’
+
+"
+"2","The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+"
+"2","The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+"
+"0","library(knitr); "
+"0","library(ggdist);"
+"0","library(scales); "
+"0","library(gridExtra); "
+"2","
+Adjuntando el paquete: ‘gridExtra’
+
+"
+"2","The following object is masked from ‘package:dplyr’:
+
+    combine
+
+"
+"0","library(sjPlot); "
+"2","Learn more about sjPlot with 'browseVignettes(""sjPlot"")'.
+"
+"0","library(gtsummary);"
+"0","library(ggpubr);"
+"0","library(kableExtra);"
+"2","Registered S3 methods overwritten by 'htmltools':
+  method               from         
+  print.html           tools:rstudio
+  print.shiny.tag      tools:rstudio
+  print.shiny.tag.list tools:rstudio
+"
+"2","Registered S3 method overwritten by 'rmarkdown':
+  method         from
+  print.paged_df     
+"
+"2","
+Adjuntando el paquete: ‘kableExtra’
+
+"
+"2","The following object is masked from ‘package:dplyr’:
+
+    group_rows
+
+"
+"0","load(here::here(""C:/MATH 615/Data/SSOCS_cln.rdata""))"

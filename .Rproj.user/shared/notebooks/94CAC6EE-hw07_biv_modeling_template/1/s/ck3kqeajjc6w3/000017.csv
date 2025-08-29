@@ -1,0 +1,5 @@
+"0","  "
+"0","  cor(SS_small$Disciplinary, SS_small$Insub, use = ""pairwise.complete.obs"")"
+"2","Error en cor(SS_small$Disciplinary, SS_small$Insub, use = ""pairwise.complete.obs""): 
+  'x' está vacío
+"

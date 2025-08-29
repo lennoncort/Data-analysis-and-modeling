@@ -1,0 +1,223 @@
+---
+title: "final final model"
+format: html
+editor: visual
+---
+
+```{r}
+library(gtsummary)
+library(performance)
+library(ggplot2)
+library(ggExtra)
+library(kableExtra)
+library(dplyr);
+library(broom);
+library(knitr)
+library(MuMIn)
+
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+mydata <- mydata %>%
+  select(Insub, Participations, Disciplinary, FormalProces, Size, Program)
+```
+
+# Models
+
+```{r}
+mydata_nNA <- na.omit(mydata)
+
+model_1 <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program + Size, data = mydata_nNA)
+
+model_2 <- lm(Insub ~ FormalProces*Size + Participations*Size + Disciplinary  + Program, data = mydata_nNA)
+```
+
+```{r}
+theme_gtsummary_journal(journal = "jama")
+theme_gtsummary_compact()
+
+tbl1 <- model_1 |> 
+  tbl_regression(intercept=TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+tbl2 <- model_2 |> 
+  tbl_regression(intercept=TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+final_table2 <- tbl_merge(
+  tbls = list(tbl1, tbl2),
+  tab_spanner = c("**Model 1**", "**Model 2**")
+) |>
+  modify_table_body(~.x |>
+    dplyr::arrange(row_type == "glance_statistic")) |>
+  modify_caption("**Model Comparission**")
+
+final_table2
+```
+
+# Variable Selection Model 1
+
+```{r}
+null.model_1 <- lm(Insub ~ 1, data = mydata_nNA)
+full.model_1 <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program + Size, data = mydata_nNA)
+```
+
+```{r}
+final_model_1 <- step(null.model_1, 
+     scope=list(lower=null.model_1, upper=full.model_1),
+     direction='both', trace=1)
+summary(final_model_1)
+```
+
+# Variable Selection Model 2
+
+```{r}
+null.model_2 <- lm(Insub ~ 1, data = mydata_nNA)
+full.model_2 <- lm(Insub ~ FormalProces*Size + Participations*Size + Disciplinary  + Program, data = mydata_nNA)
+```
+
+```{r}
+final_model_2 <- step(null.model_2, 
+     scope=list(lower=null.model_2, upper=full.model_2),
+     direction='both', trace=1)
+summary(final_model_2)
+```
+
+# Comparing Final 2 models
+
+```{r}
+theme_gtsummary_journal(journal = "jama")
+theme_gtsummary_compact()
+
+tbl1 <- final_model_1 |> 
+  tbl_regression(intercept=TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+tbl2 <- final_model_2 |> 
+  tbl_regression(intercept=TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+final_table <- tbl_merge(
+  tbls = list(tbl1, tbl2),
+  tab_spanner = c("**Model 1**", "**Model 2**")
+) |>
+  modify_table_body(~.x |>
+    dplyr::arrange(row_type == "glance_statistic")) |>
+  modify_caption("**Final Model Comparission and Results**")
+
+final_table
+```
+
+```{r}
+final_model_1 |> 
+  tbl_regression(intercept=TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, nobs))
+```
+
+```{r fig.width=10, fig.height=10}
+check_model(final_model_1)
+```
+
+```{r}
+null.model_1 <- lm(Insub ~ 1, data = mydata_nNA)
+full.model_1 <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program + Size, data = mydata_nNA)
+
+final_model_1 <- step(null.model_1, 
+     scope=list(lower=null.model_1, upper=full.model_1),
+     direction='both', trace=1)
+summary(final_model_1)
+
+null.model_2 <- lm(Insub ~ 1, data = mydata_nNA)
+full.model_2 <- lm(Insub ~ FormalProces*Size + Participations*Size + Disciplinary  + Program, data = mydata_nNA)
+
+final_model_2 <- step(null.model_2, 
+     scope=list(lower=null.model_2, upper=full.model_2),
+     direction='both', trace=1)
+summary(final_model_2)
+
+theme_gtsummary_journal(journal = "jama")
+theme_gtsummary_compact()
+
+tbl1 <- final_model_1 |> 
+  tbl_regression(intercept = TRUE) |> 
+  modify_table_body(
+    ~ .x |> 
+      mutate(
+        estimate = (exp(estimate) - 1) * 100,
+        conf.low = (exp(conf.low) - 1) * 100,
+        conf.high = (exp(conf.high) - 1) * 100
+      )
+  ) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+tbl2 <- final_model_2 |> 
+  tbl_regression(intercept = TRUE) |> 
+  modify_table_body(
+    ~ .x |> 
+      mutate(
+        estimate = (exp(estimate) - 1) * 100,
+        conf.low = (exp(conf.low) - 1) * 100,
+        conf.high = (exp(conf.high) - 1) * 100
+      )
+  ) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+final_table <- tbl_merge(
+  tbls = list(tbl1),
+  tab_spanner = c("**Model**")
+) |>
+  modify_table_body(
+    ~ .x |>
+      dplyr::arrange(row_type == "glance_statistic")
+  ) |>
+  modify_caption("**Final Model Results**")
+
+final_table
+
+```
+
+```{r}
+library(dplyr)
+library(gtsummary)
+
+# Configurar el tema
+theme_gtsummary_journal(journal = "jama")
+theme_gtsummary_compact()
+
+# Crear la tabla inicial
+tbl1 <- model_1 |> 
+  tbl_regression(intercept = TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+# Modificar el cuerpo de la tabla para añadir la nueva columna
+tbl1 <- tbl1 |> 
+  modify_table_body(
+    ~ .x |> 
+      mutate(
+        `Interpretation Values` = case_when(
+          !is.na(estimate) ~ (exp(estimate) - 1) * 100, # Calcular para filas con 'estimate'
+          TRUE ~ NA_real_ # Dejar NA en otros casos
+        )
+      )
+  ) |> 
+  modify_header(
+    `Interpretation Values` = "**Interpretation Values**" # Añadir encabezado
+  )
+
+# Combinar tablas y personalizar la salida final
+final_table3 <- tbl_merge(
+  tbls = list(tbl1),
+  tab_spanner = c("**Model Results**")
+) |> 
+  modify_table_body(~ .x |> dplyr::arrange(row_type == "glance_statistic")) |> 
+  modify_caption("**Model Comparison**")
+
+# Imprimir la tabla final
+final_table3
+
+```
+
+```{r fig.width=11, fig.height=11}
+library(performance)
+  check_model(model_1)
+
+
+```

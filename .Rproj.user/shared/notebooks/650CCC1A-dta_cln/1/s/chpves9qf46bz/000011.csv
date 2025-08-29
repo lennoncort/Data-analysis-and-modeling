@@ -1,0 +1,5 @@
+"0","mydata <- mydata %>%"
+"0","  mutate(Disciplinary = ifelse(Disciplinary == 0, NA, log(Disciplinary)))"
+"0",""
+"0","mydata <- mydata %>%"
+"0","  mutate(Insub = ifelse(Insub == 0, NA, log(Insub)))"

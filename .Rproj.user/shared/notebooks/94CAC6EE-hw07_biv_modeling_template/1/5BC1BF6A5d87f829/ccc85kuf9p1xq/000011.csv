@@ -1,0 +1,4 @@
+"0","sjPlot::plot_frq(clean$FormalProcess) +"
+"0","  xlab(""Formal Process (0 = No, 1 = Yes)"") + "
+"0","  ylab(""Frequency of Insub"") +  "
+"0","  ggtitle(""Distribution of Formal Process Responses"") "

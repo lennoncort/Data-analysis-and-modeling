@@ -1,0 +1,4 @@
+"0","#Side by side boxplots"
+"0","ggviolin(label, "
+"0","  x=""Participation"", y = ""Insub"", "
+"0","  color = ""Participation"", add = c(""mean"", ""boxplot""))"

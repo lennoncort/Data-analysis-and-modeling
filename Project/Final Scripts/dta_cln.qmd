@@ -1,0 +1,186 @@
+---
+title: "DATA"
+format: pdf
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(here)
+library(dplyr)
+library(sjPlot)
+library(lattice)
+library(ggpubr)
+library(patchwork)
+
+
+raw <- load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+
+mydata <- SSOCS08 %>%
+  select(C0190,C0196, C0194, C0192, C0508, FR_SIZE, C0510, DISINS08)
+```
+
+# Binary Variable
+
+## C0194 "Program"
+
+```{r}
+  str(mydata$C0194)
+  summary(mydata$C0194)
+  class(mydata$C0194)
+  table(mydata$C0194, mydata$C0194, useNA="always")
+```
+
+```{r}
+mydata <- mydata %>%
+  mutate(C0194 = ifelse(C0194 == 2, 0, C0190))
+
+mydata <- mydata %>%
+  mutate(C0194 = factor(mydata$C0194, levels = c(0,1), labels = c("no", "yes")))  
+  
+table(mydata$C0194, mydata$C0194, useNA = "ifany")
+str(mydata$C0194)
+summary(mydata$C0194)
+class(mydata$C0194)
+```
+
+## C0190 "FormalProces"
+
+```{r}
+  str(mydata$C0190)
+  summary(mydata$C0190)
+  class(mydata$C0190)
+  table(mydata$C0190, mydata$C0190, useNA="always")
+```
+
+```{r}
+mydata <- mydata %>%
+  mutate(C0190 = ifelse(C0190 == 2, 0, C0190))
+
+mydata <- mydata %>%
+  mutate(C0190 = factor(mydata$C0190, levels = c(0,1), labels = c("no", "yes")))  
+  
+table(mydata$C0190, mydata$C0190, useNA = "ifany")
+str(mydata$C0190)
+summary(mydata$C0190)
+class(mydata$C0190)
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(FormalProces=C0190)
+mydata <- mydata %>%
+  rename(Program=C0194)
+
+```
+
+# Cathegorical Variables
+
+## C0196 "Participations"
+
+```{r}
+str(mydata$C0196)
+summary(mydata$C0196)
+class(mydata$C0196)
+table(mydata$C0196)
+```
+
+```{r}
+mydata <- mydata %>%
+  mutate(C0196=factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c("0-25%","26-50%"   ,"51-75%","76-100%","school does not offer")))
+
+str(mydata$C0196)
+summary(mydata$C0196)
+class(mydata$C0196)
+table(mydata$C0196, mydata$C0196)
+
+boxplot(mydata$C0196)
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Participations=C0196)
+```
+
+# Quantitative Variables
+
+## DISINS08 "Disciplinary"
+
+```{r}
+str(mydata$DISINS08)
+class(mydata$DISINS08)
+summary(mydata$DISINS08)
+
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Disciplinary = DISINS08)
+```
+
+## C0508 "Insub"
+
+```{r}
+str(mydata$C0508)
+class(mydata$C0508)
+summary(mydata$C0508)
+```
+
+```{r}
+hist1 <-  gghistogram(mydata, x = "C0508", 
+               add = "mean", 
+               fill = "lightgreen", 
+               add_density = TRUE, 
+               xlab = "C0508", 
+               title = "Before Filtering Outliers") +
+               ggtitle("Before Filtering Outliers")
+hist1
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Insub = C0508)
+```
+
+# Log Transformation of Q-Varaibles
+
+```{r}
+mydata <- mydata %>%
+  mutate(Disciplinary = ifelse(Disciplinary == 0, NA, log(Disciplinary)))
+
+mydata <- mydata %>%
+  mutate(Insub = ifelse(Insub == 0, NA, log(Insub)))
+```
+
+# Size of the Sample
+
+## FR_SIZE "Size"
+
+```{r}
+str(mydata$FR_SIZE)
+class(mydata$FR_SIZE)
+summary(mydata$FR_SIZE)
+table(mydata$FR_SIZE, mydata$FR_SIZE)
+```
+
+```{r}
+mydata <- mydata %>%
+  mutate(FR_SIZE = factor(FR_SIZE, levels = c(1, 2, 3, 4), labels = c("<300","300-499", "500-999", ">1000")))
+
+class(mydata$FR_SIZE)
+table(mydata$FR_SIZE, mydata$FR_SIZE)
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Size = FR_SIZE)
+```
+
+# Save Data
+
+```{r}
+mydata <- mydata %>%
+  select(Insub, Participations, FormalProces, Size,  Disciplinary, Program)
+
+save(mydata, file=here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+```

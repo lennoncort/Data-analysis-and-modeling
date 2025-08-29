@@ -1,0 +1,91 @@
+---
+title: "quizz4"
+format: html
+editor: visual
+---
+
+```{r}
+library(ggplot2); 
+library(dplyr); 
+library(knitr); 
+library(ggdist);
+library(scales); 
+library(gridExtra); 
+library(sjPlot); 
+library(gtsummary);
+library(ggpubr)
+library(kableExtra)
+ncbirths <- openintro::ncbirths
+ncbirths %>% 
+  group_by(habit) %>% 
+  summarize(mean=mean(weight))
+```
+
+```{r}
+ncbirths %>% 
+  select(gender,lowbirthweight) %>%
+  tbl_summary(by = "gender")
+
+  plot_xtab(ncbirths$gender, grp=ncbirths$lowbirthweight, 
+          margin = "row", show.total = FALSE)
+```
+
+```{r}
+# Supongamos que tu conjunto de datos se llama 'data'
+
+# Calcular la media de fage y mage
+mean_fage <- mean(ncbirths$fage, na.rm = TRUE)
+mean_mage <- mean(ncbirths$mage, na.rm = TRUE)
+
+# Crear un data.frame para relacionar ambas medias
+mean_summary <- data.frame(
+  Variable = c("Father's Age", "Mother's Age"),
+  Mean = c(mean_fage, mean_mage)
+)
+
+# Mostrar los resultados
+print(mean_summary)
+
+```
+
+```{r}
+
+father_summary <- ncbirths %>% 
+  summarize(
+    n = n(), 
+    mean = mean(fage, na.rm = TRUE),  
+    median = median(fage, na.rm = TRUE),
+    sd = sd(fage, na.rm = TRUE),
+    IQR = IQR(fage, na.rm = TRUE)
+  )
+
+mother_summary <- ncbirths %>% 
+  summarize(
+    n = n(), 
+    mean = mean(mage, na.rm = TRUE),  
+    median = median(mage, na.rm = TRUE),
+    sd = sd(mage, na.rm = TRUE),
+    IQR = IQR(mage, na.rm = TRUE)
+  )
+combined_summary <- rbind(
+  data.frame(Variable = "Father's Age", father_summary),
+  data.frame(Variable = "Mother's Age", mother_summary)
+)
+
+# Mostrar la tabla con kable
+combined_summary %>%
+  kable() %>%
+  kable_styling(full_width = F, position = "center")
+
+count_naf <- sum(is.na(ncbirths$fage))
+count_nam <- sum(is.na(ncbirths$mage))
+print(count_naf)
+print(count_nam)
+
+```
+
+```{r}
+gghistogram(ncbirths, 
+    x = "gained", fill = "gender", 
+    add_density = TRUE, add="mean")
+```

@@ -1,0 +1,5 @@
+"0","# create a table() of the data to check for out of range variables"
+"0","#mydata$C0190_cat <- factor(mydata$C0190, labels=c(""yes"", ""no""))"
+"0",""
+"0","#table(mydata$C0190, mydata$C0190_cat, useNA=""always"")"
+"0","#hist(mydata$C0190)"

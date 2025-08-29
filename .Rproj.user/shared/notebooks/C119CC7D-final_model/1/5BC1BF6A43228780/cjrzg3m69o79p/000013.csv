@@ -1,0 +1,2 @@
+"0","null.model <- lm(Insub ~ 1, data = mydata_nNA)"
+"0","full.model <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program + Size, data = mydata_nNA)"

@@ -1,0 +1,36 @@
+"0","  "
+"0",""
+"0","hist1 <-  gghistogram(mydata, x = ""C0508"", "
+"0","               add = ""mean"", "
+"0","               fill = ""lightgreen"", "
+"0","               add_density = TRUE, "
+"0","               xlab = ""C0508"", "
+"0","               title = ""Before Filtering Outliers"") +"
+"0","               ggtitle(""Before Filtering Outliers"")"
+"2","Aviso:"
+"2"," Using `bins = 30` by default. Pick better value with the argument `bins`.
+"
+"2","Aviso:"
+"2"," [38;5;255m`geom_vline()`: Ignoring `mapping` because `xintercept` was provided.[39m
+"
+"2","Aviso:"
+"2"," [38;5;255m`geom_vline()`: Ignoring `data` because `xintercept` was provided.[39m
+"
+"0","    "
+"0","hist2 <-  gghistogram(mydata_no_outliers, x = ""C0508"", "
+"0","               add = ""mean"", "
+"0","               fill = ""lightblue"", "
+"0","               add_density = TRUE, "
+"0","               xlab = ""C0508"", "
+"0","               title = ""After Filtering Outliers"") +"
+"0","               ggtitle(""After Filtering Outliers"")"
+"2","Aviso:"
+"2"," Using `bins = 30` by default. Pick better value with the argument `bins`.
+"
+"2","Aviso:"
+"2"," [38;5;255m`geom_vline()`: Ignoring `mapping` because `xintercept` was provided.[39m
+"
+"2","Aviso:"
+"2"," [38;5;255m`geom_vline()`: Ignoring `data` because `xintercept` was provided.[39m
+"
+"0","hist1 + hist2"

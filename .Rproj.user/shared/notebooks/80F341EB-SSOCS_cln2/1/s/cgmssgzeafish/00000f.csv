@@ -1,0 +1,2 @@
+"0","hist(mydata$VIOPOL08, main = ""Before Filtering Outliers"", xlab = ""VIOPOL08"", "
+"0","               col = ""lightgreen"", border = ""black"")"

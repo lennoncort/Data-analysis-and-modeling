@@ -1,0 +1,3 @@
+"0","hist(mydata_no_outliers$C0508, main = ""After Filtering Outliers"", "
+"0","     xlab = ""C0508"", col = ""lightblue"", border = ""black"")"
+"0",""

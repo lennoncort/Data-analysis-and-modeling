@@ -1,0 +1,201 @@
+---
+title: "Bivariate Graphing Assignment"
+author: "Pablo Herrador"
+from: markdown+emoji
+format:
+  pdf:
+    highlight-style: a11y
+    theme: 
+      light: flatly
+      dark: darkly
+    highlight: pygments
+
+---
+
+
+```{r setup, include=FALSE}
+#libraries
+library(ggplot2); 
+library(dplyr); 
+library(knitr); 
+library(ggdist);
+library(scales); 
+library(gridExtra); 
+library(sjPlot); 
+library(gtsummary);
+library(ggpubr);
+library(kableExtra);
+#formatting
+#knitr::opts_chunk$set(echo = TRUE, warning=FALSE, message=FALSE)
+#load data
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+```
+
+# C ~ C Association 
+
+In this section, we are going to compare two categorical variables. The first one (C0190) corresponds to whether parents undergo a formal process when participating in schools and is defined as a dichotomous variable (yes=1, no=0). The second one (C0196) refers to parents' participation in school opening activities, which is an ordinal categorical variable of frequency ('0-25%', '26-50%', '51-75%', and '76-100%' and 'school does not offer'). These are identified with a numerical value scale from 1 to 5, starting with the first percentage range.<br>
+<br>
+Our objective is to observe a possible correlation between both variables. To do this, we will relate them as dependent and independent variables in both directions. In other words, we will first analyze the dependence of one variable (dependent) on the other (independent), and then both will switch roles. It could be expected that a positive response in one of them would trigger a positive response in the other and vice versa, as both variables are related in some way to parental involvement in schools. This is the thesis of the present section, and in the following subsections (C0190 ~ C0196 and C0196 ~ C0190), we aim to demonstrate it.
+
+### FormalProcess ~ Participation 
+Next, we will analyze whether our variable C0190 shows any dependency or correlation with the variable C0196 (both explained at the beginning of the section). To do this, we will first present a table showing how the survey results for both variables are distributed together, keeping in mind that we are attempting to explain C0190 using C0196.
+
+```{r}
+label <- clean %>% 
+  mutate(Participation = factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c("0-25%", "26-50%","51-75%","76-100%","school does not offer"))) %>%
+  mutate(FormalProcess = factor(C0190, levels = c(1, 0), labels = c("Yes", "No"))) %>%
+  mutate(Disciplinary = SSOCS08$DISINS08)
+```
+
+```{r}
+table(label$FormalProcess,label$Participation)
+table(label$FormalProcess,label$Participation) |> 
+  prop.table(margin=2) |> round(2)
+```
+
+The tables have presented how the number of parents participating in school opening activities (variable C0196) is distributed among groups of parents who do or do not receive a formal process to obtain their input. That is, out of the total number of parents who attend between 76-100% of the school opening activities, 501 (56%) receive a formal process regarding their opinion.<br>
+<br>
+Next, we can observe these results represented in a more visually friendly way in a column percentage table and in a histogram.
+
+```{r}
+label %>% 
+  select(Participation,FormalProcess) %>%
+  tbl_summary(by = "Participation")
+ 
+  plot_xtab(label$Participation, grp=label$FormalProcess, 
+          margin = "row", show.total = FALSE)
+```
+Analyzing the presented data, we could conclude that there is no positive relationship between the two variables described at the beginning of the section. It can only be observed that the group of parents who receive a formal request for their opinion is more abundant in all frequency groups (55.3%, 57.8%, 59.6% 56.4% from smaller to higher frecuency groups) regarding participation in school opening activities (39.6%). To verify the proposed thesis, a higher volume of negative responses (No) from our dependent variable would have needed to be observed in the lower frequency groups (0-25%). However, this is not the case.
+
+### Participation ~ FormalProcess
+Next, we will perform the same analysis by switching the roles of both variables. That is, we will now represent the variable "Participation" as the dependent variable and "FormalProcess" as the independent variable.
+
+```{r}
+table(label$Participation,label$FormalProcess)
+table(label$Participation,label$FormalProcess) |> 
+  prop.table(margin=2) |> round(2)
+label %>% 
+  select(Participation,FormalProcess) %>%
+  tbl_summary(by = "FormalProcess")
+
+  plot_xtab(label$FormalProcess, grp=label$Participation, 
+          margin = "row", show.total = FALSE)
+```
+The displayed results represent how the different frequency groups of the variable "Participation" are distributed across the various responses (Yes, No) of the variable "FormalProcess." We can observe that the frequency groups (76-100%) are the most abundant in both response groups of the variable "FormalProcess," with a total of 387 (35.4%) in the "No" response group and a total of 501 (34.1%) in the "Yes" response group. Again, this analysis finds no correlation between the two variables. It simply shows that the number of parents participating in the highests frequencies (51-75% and 76-100%) group is always more abundant, both among those who receive a formal process for requesting their opinion and those who do not.
+
+# C ~ Q Association 
+ In this section, we will analyze the relationship between a categorical variable (C0196), which we referred to as "Participation" in the previous section, and a quantitative variable (C0508) whose name is given in our codebook as "Number of students involved in insubordination - total." <br>
+
+## Participation ~ Insubordinations
+ 
+In this case, our independent variable will be the quantitative variable, and the categorical variable will be our dependent variable. That is, we will study how the variable "Participation" is affected by the quantitative variable, which we will call "Insub." Given the nature of the variable "Participation," which was studied in the previous section, we expect a negative relationship between the two variables. Our thesis is that greater participation by parents in school opening events should lead to a lower incidence of insubordination among students (we recall that we start from the more general thesis that active parental involvement in educational institutions discourages the emergence of delinquent behaviors). Therefore, the highest volume of values in our variable "Insub" should concentrate in the lower frequency groups of our variable "Participation".
+
+
+```{r}
+# put your code to create the summary table or statistics here
+label<- label %>%
+  rename(Insub=C0508)
+```
+
+```{r}
+label %>% 
+  group_by(Participation) %>% 
+  summarize(n=n(), 
+            mean   = mean(Insub, na.rm = TRUE), 
+            median = median(Insub, na.rm = TRUE), 
+            sd     = sd(Insub, na.rm = TRUE), 
+            IQR    = IQR(Insub, na.rm = TRUE))
+
+```
+At a first look at the table, it seems that our initial thesis holds, as we observe a decrease in the mean number of insubordinations for the low-frequency groups (151.04 and 131.14) regarding parental participation. This mean decreases as we move up through the frequency groups (44.74 in the 76-100% frequency group). This is positive for our thesis; however, upon examining the standard deviation and the IQR, we can also conclude that there is significant variability in the data for these low-frequency groups (a sd if 524 and 464 cases and 98 and 102 of IQR respectively for the firs two groups). This suggests the presence of outliers in these groups of our variable 'Insub', it is said, the spread of the data is too much higher than the last groups with a 72 and 27 of IQR.
+<br>
+
+
+Next, we will present a graphical representation of our results.
+
+```{r}
+#Side by side boxplots
+ggviolin(label, 
+  x="Participation", y = "Insub", 
+  color = "Participation", add = c("mean", "boxplot"))
+
+ggplot(label, aes(x=Insub, y=Participation, fill=Participation)) + 
+      stat_slab(alpha=.5, justification = 0) + 
+      geom_boxplot(width = .2,  outlier.shape = NA) + 
+      geom_jitter(alpha = 0.5, height = 0.05) +
+      stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) + 
+      theme_bw() + 
+      labs(x="Insub", y = "Participation") + 
+      theme(legend.position = "none")
+```
+```{r}
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(label$Insub, 0.25, na.rm = TRUE)
+Q3 <- quantile(label$Insub, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+
+# Filter the outliers
+mydata_no_outliers <- label %>%
+  filter(Insub >= lower_bound & Insub <= upper_bound)
+
+ggviolin(mydata_no_outliers, 
+  x="Participation", y = "Insub", 
+  color = "Participation", add = c("mean", "boxplot"))
+
+ggplot(mydata_no_outliers, aes(x=Insub, y=Participation, fill=Participation)) + 
+      stat_slab(alpha=.5, justification = 0) + 
+      geom_boxplot(width = .2,  outlier.shape = NA) + 
+      geom_jitter(alpha = 0.5, height = 0.05) +
+      stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+      ggtitle("Insubordinations ~ Participations") +
+      theme_bw() + 
+      labs(x="Insub", y = "Participation") + 
+      theme(legend.position = "none")
+```
+
+ In the graphs above, we can verify the conclusions described earlier. However, one thing that hasn't been mentioned and is better visualized here is the data density for each frequency group. It can be observed that the lower frequency groups, where there is less parental participation in pre-school opening activities, have fewer data points compared to higher frequency groups. For example, for a frequency of 0-25%, there is a total of 190 data points, while for the frequency group 76-100%, there is a total of 888, which is more than five times the number of data points in the former. This difference in sample size could pose a problem when interpreting data reliably, as groups with a smaller sample size are more susceptible to the influence of outliers, something that can be seen in the higher values of the IQR and SD.
+
+### Violin Plot
+The conclusions that can be drawn from this graph are as follows:<br>
+  - The mean and median of each group decrease as the frequency increases. One notable point is how the mean of the highest frequency group is so far removed from the median, sitting at the edge adjacent to Q3, possibly due to the large number of outliers visualized as blue points along the vertical line.<br>
+  - On one hand, the violins exhibit great symmetry, and due to the larger quantity of data in the higher frequency groups, they are wider.<br>
+  - The last graph is just another version of the first one that helps to better visualize the variability of the data in the boxplot of each frequency group, as well as a clearer position of the mean.
+
+
+
+# Q ~ Q Association
+
+Due to the fact that in HW4 a variable was disregarded because of the limited information it provided, a substitute has been introduced called "Total number of disciplinary actions recorded for insubordination (DISINS08)" (variable name: Disciplinary), which is a quantitative variable that describes the percentage of students who have a higher likelihood of attending university.
+
+```{r}
+cor(label$Disciplinary, label$Insub, 
+    use="pairwise.complete.obs")
+```
+
+```{r}
+ggscatter(label, 
+  x="Disciplinary", y = "Insub", 
+  add = "loess", conf.int = TRUE, 
+  title = "Insubordinations ~ Disciplinary")
+```
+```{r}
+save(label, file = "C:/MATH 615/Data/label.Rdata")
+save(mydata_no_outliers, file = "C:/MATH 615/Data/mydata_no_outliers.Rdata")
+```
+
+Firstly, the correlation factor r between both variables is 0.97, meaning that their correlation is not only high due to its proximity to 1, but also positive, which indicates that both variables are directly proportional; a positive increase in one implies a positive increase in the other.
+<b>
+Whether this correlation is significant is still unknown; for that, we will need to conduct a thorough statistical study on these variables.
+<b>
+What we can observe in the graph above is how a large set of data clusters along a straight line with a positive slope, showing a relationship between the number of insubordinations and the number of disciplinary actions taken in response to them. Also we can see how most of the data is concentrated in the botton left corner.
+
+# Brief Conclusion.
+After observing the results obtained from comparing the study variables throughout this HW, it has been concluded that they are not being addressed as they should be. We are studying all schools equally without considering their sizes, which can lead to serious biases in the study. Therefore, from now on, a categorical variable will be incorporated that groups educational institutions by size in order to take into account how the number of students affects our variables and to decide what methodology to use to structure the final study model.
+
+
+

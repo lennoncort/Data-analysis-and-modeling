@@ -1,0 +1,12 @@
+HW_1: Import CSV files in Rstudio
+
+%First we intall de package "readr" to be able to use the function "read_csv"
+	> install.packages("readr")
+
+%Second we open de library installed
+	> library(readr)
+
+%Finally we open de csv file created "Dataset_HW1" writind the path of our directory where it is located.
+	> Dataset_HW1 <- read_csv("C:/Users/lenno/Desktop/Physics 24-25/Fall/MATH 615. Data  Analysis/Data/dataset_HW1.csv")
+
+	> Codebook_HW1 <- read_csv("C:/Users/lenno/Desktop/Physics 24-25/Fall/MATH 615. Data  	Analysis/Data/Codebook_HW1.csv")

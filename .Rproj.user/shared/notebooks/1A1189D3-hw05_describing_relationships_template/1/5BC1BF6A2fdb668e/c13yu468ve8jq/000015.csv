@@ -1,0 +1,6 @@
+"0"," "
+"0","  plot_xtab(label$Participation, grp=label$FormalProcess, "
+"0","          margin = ""row"", show.total = FALSE)"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 10 rows containing missing values or values outside the scale range (`geom_text()`).[39m
+"

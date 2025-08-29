@@ -1,0 +1,66 @@
+"0","library(ggplot2); "
+"0","library(dplyr); "
+"0","library(knitr); "
+"0","library(ggdist);"
+"0","library(scales); "
+"2","
+Adjuntando el paquete: ‘scales’
+
+"
+"2","The following object is masked from ‘package:purrr’:
+
+    discard
+
+"
+"2","The following object is masked from ‘package:readr’:
+
+    col_factor
+
+"
+"0","library(gridExtra); "
+"2","
+Adjuntando el paquete: ‘gridExtra’
+
+"
+"2","The following object is masked from ‘package:dplyr’:
+
+    combine
+
+"
+"0","library(sjPlot); "
+"0","library(gtsummary);"
+"2","Aviso:"
+"2"," package ‘gtsummary’ was built under R version 4.4.2
+"
+"0","library(ggpubr);"
+"0","library(kableExtra);"
+"2","Registered S3 method overwritten by 'rmarkdown':
+  method         from
+  print.paged_df     
+"
+"2","
+Adjuntando el paquete: ‘kableExtra’
+
+"
+"2","The following object is masked from ‘package:dplyr’:
+
+    group_rows
+
+"
+"0","library(epiR);"
+"2","Cargando paquete requerido: survival
+"
+"2","Package epiR 2.0.76 is loaded
+"
+"2","Type help(epi.about) for summary information
+"
+"2","Type browseVignettes(package = 'epiR') to learn how to use epiR for applied epidemiological analyses
+"
+"2","
+
+"
+"0","library(rcompanion);"
+"0","library(ggExtra);"
+"0","library(patchwork)"
+"0",""
+"0","load(here::here(""C:/MATH 615/Data/SSOCS_cln.rdata""))"

@@ -1,0 +1,1 @@
+{"frames":[{"func":"ggplot(mydata_nNA, aes(x = Size, fill = FormalProces))","file":"","line_number":0,"end_line_number":0,"character_number":0,"end_character_number":0}],"message":"Error: objeto 'mydata_nNA' no encontrado\n"}

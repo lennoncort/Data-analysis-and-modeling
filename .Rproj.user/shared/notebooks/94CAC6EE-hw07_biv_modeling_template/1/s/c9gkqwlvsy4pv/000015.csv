@@ -1,0 +1,5 @@
+"0",""
+"0","# Residuals"
+"0","chisq.test(label$Size, label$FormalProces)$residuals %>%"
+"0","  kable(digits = 3) %>% #round decimals"
+"0","  kable_styling()"

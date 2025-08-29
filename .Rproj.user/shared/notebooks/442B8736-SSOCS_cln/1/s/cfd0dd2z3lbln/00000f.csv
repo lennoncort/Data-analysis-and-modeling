@@ -1,0 +1,4 @@
+"0","clean <- mydata %>% "
+"0","  select(C0190,C0196,C0510,C0508,C0534)"
+"0",""
+"0","save(clean, file=here::here(""C:/MATH 615/Data/SSOCS_cln.rdata"")) "

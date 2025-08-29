@@ -1,0 +1,2 @@
+"0","null.model <- glm(Insub ~ 1, data=mydata_nNA)"
+"0","full.model <- glm(Insub ~ Disciplinary + Participations + Training + Size*Disciplinary + Size*Participations + Size*Training, data=mydata_nNA)"

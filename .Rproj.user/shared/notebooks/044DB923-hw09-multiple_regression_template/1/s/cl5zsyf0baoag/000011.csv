@@ -1,0 +1,8 @@
+"0","data.for.model4 <- mydata %>% "
+"0","  select(Training, Disciplinary, Size) %>%"
+"0","  mutate(Training_cat = factor(Training, "
+"0","           labels = c(""Parents don´t receive assistace"", ""Parents receive assistace""))) %>%"
+"0","  na.omit()"
+"0",""
+"0","ggpubr::ggdensity(data.for.model4, x = ""Disciplinary"", "
+"0","                  fill = ""Training_cat"", facet.by = ""Size"")"

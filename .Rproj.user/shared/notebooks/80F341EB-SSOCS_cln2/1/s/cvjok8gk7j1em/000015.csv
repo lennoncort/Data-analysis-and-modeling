@@ -1,0 +1,4 @@
+"0","ggplot(mydata, aes(x = FR_SIZE)) +"
+"0","       geom_bar(fill = ""orange"") +"
+"0","       labs(title = ""School Size"", x = ""Size Cathegoies"", y = ""Frequenzy"") +"
+"0","       theme_minimal()"

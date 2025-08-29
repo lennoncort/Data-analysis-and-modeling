@@ -1,0 +1,251 @@
+---
+title: "Data Management for the SCHOOLCRIME Data Set"
+author: "PABLO"
+format: html
+---
+
+# Import
+```{r,echo=TRUE}
+# Load libraries
+library(tidyverse)
+library(here)
+
+# Read in the data 
+raw <- load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata")) 
+
+# Select only the variables that I am interested in
+mydata  <- SSOCS08 %>% select(C0190,C0196,C0510,C0508,C0534)
+```
+
+
+# Clean
+
+## C0190:Formal process to obtain parental input
+cathegorical (yes=1,no=2)
+
+```{r}
+# use the class() or str() function to identify the data type
+class(mydata$C0190)
+str(mydata$C0190)
+```
+
+The variable C0190 currently is an integer with numeric values 1-2 but the codebook states that this is a categorical variable where 1=yes 2=no. So I need to convert this numeric variable to a factor variable.
+
+```{r}
+# create a table() of the data to check for out of range variables
+#mydata$C0190_cat <- factor(mydata$C0190, labels=c("yes", "no"))
+
+#table(mydata$C0190, mydata$C0190_cat, useNA="always")
+#hist(mydata$C0190)
+```
+Once I change this, to clean more my varaible I am going to substitute #de value 2 by 0 so now "no=0" with the function mutate().# I also look for other way to representate this varaible in better visual way. Using the ggplot library I found how to represent a bar chart
+library(ggplot2).
+```{r}
+library(dplyr)
+library(sjPlot)
+mydata <- mydata %>%
+  mutate(C0190 = ifelse(C0190 == 2, 0, C0190)) #QUESTION WHY 45 DOESNT WORK FOR
+# 50 WITHOUT 
+ mydata %>%
+  mutate(C0190 = factor(C0190, levels = c(1, 0), labels = c("Yes", "No"))) %>%
+  ggplot(aes(x = C0190)) + 
+    geom_bar(fill = "lightblue", color = "black") +
+    labs(x = "Response", y = "Frequency", title = "Distribution of Yes and No")
+  table(mydata$C0190, mydata$C0190, useNA="always")
+mydata %>%
+  sjPlot::plot_frq(C0190)+xlab("response")
+
+```
+
+There are no values outside the 1-0 range, such as a -9 that codes for missing data so I do not need to make any further adjustments 
+
+
+## C0196:Parent participates in open house or back to school night
+
+1:0-25%; 2=26-50%; 3=51-75%; 4=76-100%; 5=School does not offer
+
+```{r}
+# use the class() or str() function to identify the data type
+class(mydata$C0196)
+str(mydata$C0196)
+```
+
+Same as last varaible, so same way to fix it.
+
+```{r}
+# create a table() of the data to check for out of range variables
+mydata %>%
+mutate(C0196=factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c("0-25%","26-50%","51-75%",
+ "76-100%","school does not offer")))
+
+table(mydata$C0196, mydata$C0196, useNA="always")
+hist(mydata$C0196)
+boxplot(mydata$C0196)
+```
+
+There are no values outside the 1-5range, such as a -9 that codes for missing data so I do not need to make any further adjustments
+
+
+##  C0508:# of students involved in insubordination-total
+
+
+This is a cuantitative varaible that describes the number of students who are involve in insubordination in each school
+
+```{r}
+# use the class() or str() function to identify the data type
+class(mydata$C0508)
+str(mydata$C0508)
+```
+
+Does this match with the intended data type? Yes it does
+
+```{r}
+# create a summary() of the data to check for out of range variables
+summary(mydata$C0508)
+# create a hist() histogram of the data to check for severe skewness
+hist(mydata$C0508)
+boxplot(mydata$C0508)
+```
+
+All data of the varaible seems to be in a good format. The problem that I found here is that there are a lot of outliers, as we can see in the boxplot.So I asked to my good friend ChatGPT what I could do to solve that. It give me a code that use the method IQR (interquartile range).This method is based on calculating the interquartile range (IQR), which is the difference between the third quartile (Q3) and the first quartile (Q1). Outliers are then defined as values that lie beyond 1.5 times the IQR below the first quartile or above the third quartile.
+```{r}
+# Suppose your numeric variable is mydata$C0508
+
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(mydata$C0508, 0.25, na.rm = TRUE)
+Q3 <- quantile(mydata$C0508, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+
+# Filter the outliers
+mydata_no_outliers <- mydata %>%
+ filter(C0508 >= lower_bound & C0508 <= upper_bound)
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(mydata$C0508, 0.25, na.rm = TRUE)
+Q3 <- quantile(mydata$C0508, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+
+# Filter the outliers
+mydata_no_outliers <- mydata %>%
+ filter(C0508 >= lower_bound & C0508 <= upper_bound)
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(mydata$C0508, 0.25, na.rm = TRUE)
+Q3 <- quantile(mydata$C0508, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+
+# Filter the outliers
+mydata_no_outliers <- mydata %>%
+ filter(C0508 >= lower_bound & C0508 <= upper_bound)
+
+
+# Verify the number of data points before and after filtering
+original_count <- nrow(mydata)  # Original number of data points
+filtered_count <- nrow(mydata_no_outliers)  # Number of data points after 
+#filtering
+
+# Show results
+cat("Original number of data points:", original_count, "\n")
+cat("Number of data points after filtering outliers:", filtered_count, "\n")
+
+# Create histograms to compare before and after filtering
+par(mfrow = c(1, 2))  # Set up to display two plots
+hist(mydata$C0508, main = "Before Filtering Outliers", xlab = "C0508", 
+     col = "lightblue", border = "black")
+hist(mydata_no_outliers$C0508, main = "After Filtering Outliers", 
+     xlab = "C0508", col = "lightblue", border = "black")
+
+```
+
+As we can see, now the histogram gives us a better information about the varaible. It seems that most of the data accumulates on the left side of the graph. This is telling us that most of the insubordination cases are between 0-10 in each school. That is better than say that they are in the 0-1000 range.
+
+##  C0510:number of removals for insubordination
+
+This is a cuantitative varaible that describes the number of students who have been removed from the school because their insubordination
+
+```{r}
+# use the class() or str() function to identify the data type
+class(mydata$C0510)
+str(mydata$C0510)
+```
+
+Does this match with the intended data type? yes it does
+
+```{r}
+# create a summary() of the data to check for out of range variables
+summary(mydata$C0510)
+# create a hist() histogram of the data to check for severe skewness
+hist(mydata$C0510)
+boxplot(mydata$C0510)
+```
+I have noticed that the value of the mean of this varaible is aroun 0. This is telling me that most of the values of this varaibles are equal to 0. In this case, my variable would not be useful, as it provides little information for my study. As the concept of information entropy suggests, the more probable an event is, the less information it provides to the system. To be sure, I will ask R to return the number of values equal to zero and the number of values different from zero. Based on this, I will confirm the information provided by the `str()` function and decide whether to disregard this variable.
+
+This code has been provided by ChatGPT answering to the question 
+"give me a code that counts the number of values o my variable that are equal 
+to zero and the opposite"
+```{r}
+# Count the number of values equal to 0
+count_zeros <- sum(mydata$C0510 == 0, na.rm = TRUE)
+
+# Count the number of values not equal to 0
+count_nonzeros <- sum(mydata$C0510 != 0, na.rm = TRUE)
+
+# Print the results
+cat("Number of values equal to 0:", count_zeros, "\n")
+cat("Number of values not equal to 0:", count_nonzeros, "\n")
+
+
+```
+##C0512
+```{r}
+# create a summary() of the data to check for out of range variables
+summary(mydata$C0534)
+# create a hist() histogram of the data to check for severe skewness
+hist(mydata$C0534)
+boxplot(mydata$C0534)
+
+
+```
+
+
+# Export cleaned data set
+```{r}
+mydata <- mydata %>%
+  rename(FormalProces=C0190) %>%
+  rename(Participation=C0196) %>%
+  rename(Insub=C0508)
+mydata_no_outliers <- mydata_no_outliers %>%
+  rename(FormalProces=C0190) %>%
+  rename(Participation=C0196) %>%
+  rename(Insub=C0508)
+```
+```{r}
+str(mydata$FormalProces)
+str(mydata$Participation)
+str(mydata$Insub)
+
+```
+
+Keep only selected variables and save to an external file
+```{r}
+mydata <- mydata %>% 
+  select(FormalProces,Participation,Insub)
+
+mydata_no_outliers <- mydata_no_outliers %>% 
+  select(Insub,FormalProces,Participation)
+save(mydata, mydata_no_outliers, file=here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+
+#mydata_no_outliers <- mydata_no_outliers %>% 
+ # select(Insub_no)
+#save(mydata_no_outliers, file=here::here("C:/MATH 615/Data/SSOCS_cln.rdata")) 
+```

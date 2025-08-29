@@ -1,0 +1,250 @@
+---
+title: "Parental Involvement and School Safety: Assessing the Influence on Crime Reduction in U.S. Educational Institutions"
+format:
+  tandf-pdf:
+    keep-tex: true
+    header-includes: |
+      \usepackage{titling}
+      \pretitle{\begin{center}\LARGE}
+      \posttitle{\end{center}}  
+  tandf-html: default
+author:
+  - name: Herrador Sanchez de Murga Pablo Manuel
+    acknowledgements: | 
+      The authors gratefully acknowledge _please remember to list all relevant funding sources in the non-anonymized (unblinded) version_.
+    affiliations:
+      - name: California State University, Chico
+        department: Department of Physics
+        _: pmherradorsanchezd@csuchico.edu
+  - name: Martinez Israel
+    affiliations:
+      - name: California State University, Chico
+        department: Department of Geology
+        _: immartinez-contrera@csuchico.edu
+abstract: |
+  This document is only a demo explaining how to use the template.
+keywords: 
+  - template
+  - demo
+bibliography: bibliography.bib  
+---
+
+# Introduction & Backround {#sec-intro}
+
+Schools in America should be where students can thrive and foster their educational journey. As of late, our schools have been contorted into a place where students fear for their safety and in the worst cases their lives. This is due to rising violence and crime, efforts to alleviate this have been implemented in varying degrees across the country. Although, with this study, we aim to correlate remediation efforts with incident occurrences. The specific remediation tactics we are observing include hard and soft efforts such as parental involvement (soft) and metal detectors (hard). We are analyzing these to compare how the different “solutions” may affect specific crimes or crimes in general to develop the most successful practices and procedures to deal with increasing crime rates in our schools. Although, to efficiently fix the problems ailing our schools it is essential to understand previous work in the area.
+Background
+
+To conduct an appropriate synthesis of the data we are working with and, to prevent from retreading conclusions and efforts conducted in the past it. We researched the appropriate field of research and studies to gauge what questions and answers we should focus on. In multiple studies, it was disclosed that school crime is an extremely complex subject, and not a single practice will solve all the problems. However, increased parent and faculty engagement with students has been shown to influence school crime rates and delinquent behavior ( Jenkins 1995 and The Annie E. Casey Foundation 2023). While, the installation of school security measures has shown mixed results (Diliberti 2019 and Hankin 2011). It is important to recognize that not one remediation style will fix the violence and crime seen across American schools. Interestingly, a combination of styles and varying degrees of implementation to suit individual schools' needs seems to be the direction that will lead us to better solutions. That is why comparing multiple styles of crime and delinquent behavior to variable reformation tactics would prove insightful.
+
+# Study Design and Data collection
+
+Thus, this work seeks to answer the following questions:
+
+- How does parental involvement in schools affect student crime rates?
+
+- Are there positive (where remediation efforts do the opposite) correlations between school crime remediation efforts and school crime rates?
+
+- What remediation efforts have the greatest effect on the decline of school crime?
+
+To answer these questions, a dataset has been used, drawn from surveys conducted by the National Center for Education Statistics (NCES), which aggregates information from U.S. schools. These surveys contain a wealth of variables related to school crime, intervention efforts, and student behavior.
+
+For the purposes of this study, over 500 variables from the NCES repository have been filtered to focus only on those relevant to the research objectives. This repository, provided by Dr. Robin Donatello, includes data on criminal incidents in schools (e.g., school shootings, homicides, sexual harassment) and school policies or efforts (e.g., parental involvement programs and metal detectors).
+
+The dependent variables in the study include direct measures of criminal actions, such as school shootings, deaths from homicides, and student bullying. The independent variables focus on the factors hypothesized to influence these outcomes, such as parental involvement (e.g., parent volunteers at school, parental complaints limiting efforts) and the presence of crime prevention measures, such as security infrastructure (metal detectors, school resource officers).In our set of variables, we find several types that can be summarized as follows:
+
+- Independent categorical variables such as 'Provide training/assistance to parents' and 'Program involves parents at school'; or dependent variables such as 'Any school deaths from homicides' and 'School shooting incidents'; the set of responses corresponds to dichotomous questions of yes (1) or no (0).
+
+- Dependent variables such as 'How often student acts of disrespect for teachers—not verbal abuse' and 'How often widespread disorder in classrooms', etc. These correspond to the group of frequency questions divided into 5 points, which are: 'Happens daily (5)', 'Happens at least once a week (4)', 'Happens at least once a month (3)', 'Happens on occasion (2)', 'Never happens (1)'.
+
+- On the other hand, we have ordinal categorical variables or percentage categories that allow us to classify data into specific ranges given by: '0-25%','26-50%', '51-75%', and '76-100%' and 'school does not offer'. These are identified with a scale of numerical values from 1 to 5 starting with the first percentage range. Among these variables, we find 'Parent volunteers at school', 'Parent participates in subject-area events', 'Parent participates in parent-teacher conference', etc."
+
+# Data Preparation
+
+
+
+# Running Code
+
+When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
+
+```{r}
+1 + 1
+```
+
+This format hide chunks by default, but you can set `echo` option to `true` locally in the chunk:
+
+```{r}
+#| echo: true
+#| label: tbl-glm
+#| tbl-cap: "A table."
+
+# install.packages("broom")
+# install.packages("kableExtra")
+data("quine", package = "MASS")
+m_pois <- glm(Days ~ (Eth + Sex + Age + Lrn)^2, data = quine, family = poisson)
+kableExtra::kable_styling(
+  kableExtra::kbl(broom::tidy(m_pois))
+)
+```
+
+
+# Markdown Basics
+
+This section of the template is adapted from [Quarto's documentation on Markdown basics](https://quarto.org/docs/authoring/markdown-basics.html).
+
+## Text Formatting
+
++-----------------------------------+-------------------------------+
+| Markdown Syntax                   | Output                        |
++===================================+===============================+
+|     *italics* and **bold**        | *italics* and **bold**        |
++-----------------------------------+-------------------------------+
+|     superscript^2^ / subscript~2~ | superscript^2^ / subscript~2~ |
++-----------------------------------+-------------------------------+
+|     ~~strikethrough~~             | ~~strikethrough~~             |
++-----------------------------------+-------------------------------+
+|     `verbatim code`               | `verbatim code`               |
++-----------------------------------+-------------------------------+
+
+## Headings {#headings}
+
++---------------------+-----------------------------------+
+| Markdown Syntax     | Output                            |
++=====================+===================================+
+|     # Header 1      | # Header 1 {.heading-output}      |
++---------------------+-----------------------------------+
+|     ## Header 2     | ## Header 2 {.heading-output}     |
++---------------------+-----------------------------------+
+|     ### Header 3    | ### Header 3 {.heading-output}    |
++---------------------+-----------------------------------+
+
+## Equations
+
+Use `$` delimiters for inline math and `$$` delimiters for display math. For example:
+
++-------------------------------+-------------------------+
+| Markdown Syntax               | Output                  |
++===============================+=========================+
+|     inline math: $E = mc^{2}$ | inline math: $E=mc^{2}$ |
++-------------------------------+-------------------------+
+|     display math:             | display math:\          |
+|                               | $$E = mc^{2}$$          |
+|     $$E = mc^{2}$$            |                         |
++-------------------------------+-------------------------+
+
+If assigned an ID, display math equations will be automatically numbered:
+
+$$
+\frac{\partial \mathrm C}{ \partial \mathrm t } + \frac{1}{2}\sigma^{2} \mathrm S^{2}
+\frac{\partial^{2} \mathrm C}{\partial \mathrm C^2}
+  + \mathrm r \mathrm S \frac{\partial \mathrm C}{\partial \mathrm S}\ =
+  \mathrm r \mathrm C 
+$$ {#eq-black-scholes}
+
+## Other Blocks
+
++-----------------------------+--------------------------+
+| Markdown Syntax             | Output                   |
++=============================+==========================+
+|     > Blockquote            | > Blockquote             |
++-----------------------------+--------------------------+
+|     | Line Block            | | Line Block             |
+|     |   Spaces and newlines | |    Spaces and newlines |
+|     |   are preserved       | |    are preserved       |
++-----------------------------+--------------------------+
+
+## Cross-references {#sec-crf}
+
+![A sunflower](sunflower.png){#fig-sunflower}
+
++---------------------------------------+---------------------------------+
+| Markdown Format                       | Output                          |
++=======================================+=================================+
+|     @fig-sunflower is pretty.         | @fig-sunflower is pretty.       |
++---------------------------------------+---------------------------------+
+|     @tbl-glm was created from code.   | @tbl-glm was created from code. |
++---------------------------------------+---------------------------------+
+|     @sec-crf is this section.         | @sec-crf is this section.       |
++---------------------------------------+---------------------------------+
+|     @eq-black-scholes is above.       | @eq-black-scholes is above.     |
++---------------------------------------+---------------------------------+
+
+See the [Quarto documentation on cross-references for more](https://quarto.org/docs/authoring/cross-references.html).
+
+
+# Citations
+
+This section of the template is adapted from the [Quarto citation documentation](https://quarto.org/docs/authoring/footnotes-and-citations.html).
+
+Quarto supports bibliography files in a wide variety of formats including BibTeX and CSL. Add a bibliography to your document using the `bibliography` YAML metadata field. For example:
+
+``` yaml
+---
+title: "My Document"
+bibliography: references.bib
+---
+```
+
+See the [Pandoc Citations](https://pandoc.org/MANUAL.html#citations) documentation for additional information on bibliography formats.
+
+# Citations
+
+This section of the template is adapted from the [Quarto citation documentation](https://quarto.org/docs/authoring/footnotes-and-citations.html).
+
+Quarto supports bibliography files in a wide variety of formats including BibTeX and CSL. Add a bibliography to your document using the `bibliography` YAML metadata field. For example:
+
+``` yaml
+---
+title: "My Document"
+bibliography: references.bib
+---
+```
+
+See the [Pandoc Citations](https://pandoc.org/MANUAL.html#citations) documentation for additional information on bibliography formats.
+
+## Citation Syntax {#sec-citations}
+
+Quarto uses the standard Pandoc markdown representation for citations. Here are some examples:
+
+
++-------------------------------------------+---------------------------------------------------------------------+
+| Markdown Format                           | Output                                                              |
++===========================================+=====================================================================+
+|     Blah Blah [see @knuth1984, pp. 33-35; | Blah Blah [see @knuth1984, pp. 33-35; also @wickham2015, chap. 1]   |
+|     also @wickham2015, chap. 1]           |                                                                     |
++-------------------------------------------+---------------------------------------------------------------------+
+|     Blah Blah [@knuth1984, pp. 33-35,     | Blah Blah [@knuth1984, pp. 33-35, 38-39 and passim]                 |
+|     38-39 and passim]                     |                                                                     |
++-------------------------------------------+---------------------------------------------------------------------+
+|     Blah Blah [@wickham2015; @knuth1984]. | Blah Blah [@wickham2015; @knuth1984].                               |
++-------------------------------------------+---------------------------------------------------------------------+
+|     Wickham says blah [-@wickham2015]     | Wickham says blah [-@wickham2015]                                   |
++-------------------------------------------+---------------------------------------------------------------------+
+
+You can also write in-text citations, as follows:
+
++-----------------------------------+-------------------------------+
+| Markdown Format                   | Output                        |
++===================================+===============================+
+|     @knuth1984 says blah.         | @knuth1984 says blah.         |
++-----------------------------------+-------------------------------+
+|     @knuth1984 [p. 33] says blah. | @knuth1984 [p. 33] says blah. |
++-----------------------------------+-------------------------------+
+
+See the [Pandoc Citations](https://pandoc.org/MANUAL.html#citations) documentation for additional information on citation syntax.
+
+To provide a custom citation stylesheet, provide a path to a CSL file using the `csl` metadata field in your document, for example:
+
+``` yaml
+---
+title: "My Document"
+bibliography: references.bib
+csl: nature.csl
+---
+```
+
+{{< pagebreak >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

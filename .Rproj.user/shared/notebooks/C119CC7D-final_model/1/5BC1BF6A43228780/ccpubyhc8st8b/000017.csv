@@ -1,0 +1,5 @@
+"0","ggplot(mydata_nNA, aes(x = Insub, fill = as.factor(Training))) +"
+"0","  geom_density(alpha = 0.5) +"
+"0","  labs(title = ""Density Insub vs Training"", fill = ""Training"") +"
+"0","  facet_wrap(~Size) +"
+"0","  theme_minimal()"

@@ -1,0 +1,65 @@
+---
+title: "quiz8"
+format: html
+editor: visual
+---
+
+```{r}
+library(ggplot2); 
+library(dplyr); 
+library(knitr); 
+library(ggdist);
+library(scales); 
+library(gridExtra); 
+library(sjPlot); 
+library(gtsummary);
+library(ggpubr);
+library(kableExtra);
+library(epiR);
+library(rcompanion);
+library(ggExtra);
+library(patchwork)
+
+pen <- palmerpenguins::penguins
+```
+
+## Q1
+
+```{r}
+pen %>% 
+  count(year, species) %>% 
+  na.omit() %>%
+  group_by(year)%>%
+  mutate(p = n/sum(n)*100) %>% 
+ggplot(aes(x=year, y=p, fill=species, 
+           label = paste0(round(p, 1), "%"))) + 
+  geom_col() + theme_bw() + 
+  scale_fill_discrete(name = "") + 
+  geom_text(position=position_stack(0.5)) + 
+  ylab("species") + 
+  xlab("year")
+```
+
+```{r}
+chisq.test(pen$species, pen$year)
+```
+
+## Assumptions
+
+```{r}
+nrow(pen)
+
+exp <- chisq.test(pen$species, pen$year)$expected
+
+cells_above <- sum(exp >= 5)
+total_cells <- length(exp)
+proportion <- (cells_above / total_cells) * 100
+
+cat("Percentage of Ei,j >= 5", proportion, "%\n")
+```
+
+## Last Question
+
+```{r}
+cor.test(pen$flipper_length_mm, pen$body_mass_g)
+```

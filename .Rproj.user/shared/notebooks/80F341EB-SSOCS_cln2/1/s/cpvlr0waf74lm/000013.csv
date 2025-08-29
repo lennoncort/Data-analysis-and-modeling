@@ -1,0 +1,2 @@
+"0","mydata <- mydata %>%"
+"0","  rename(Training=C0192)"

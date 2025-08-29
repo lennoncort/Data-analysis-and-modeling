@@ -1,0 +1,57 @@
+"0","lm(Insub ~ Disciplinary + Participations, data = mydata) |> tbl_regression()"
+"1","[34mℹ[39m The package ""broom.helpers"" (>= 1.17.0) is required.
+[31m✖[39m Would you like to install it?
+"
+"1",""
+"1","
+"
+"1","1: Yes"
+"1","
+"
+"1","2: No"
+"1","
+"
+"1",""
+"1","
+"
+"0","yes"
+"1","Enter an item from the menu, or 0 to exit
+"
+"0","º"
+"1","Enter an item from the menu, or 0 to exit
+"
+"0","1"
+"2","Installing package into ‘C:/Users/lenno/AppData/Local/R/win-library/4.4’
+(as ‘lib’ is unspecified)
+"
+"2","also installing the dependency ‘labelled’
+
+"
+"2","probando la URL 'https://cran.rstudio.com/bin/windows/contrib/4.4/labelled_2.13.0.zip'
+"
+"2","Content type 'application/zip'"
+"2"," length 332953 bytes (325 KB)
+"
+"2","downloaded 325 KB
+
+"
+"2","probando la URL 'https://cran.rstudio.com/bin/windows/contrib/4.4/broom.helpers_1.17.0.zip'
+"
+"2","Content type 'application/zip'"
+"2"," length 580196 bytes (566 KB)
+"
+"2","downloaded 566 KB
+
+"
+"1","package ‘labelled’ successfully unpacked and MD5 sums checked
+"
+"1","package ‘broom.helpers’ successfully unpacked and MD5 sums checked
+"
+"1","
+"
+"1",""
+"1","The downloaded binary packages are in
+	C:\Users\lenno\AppData\Local\Temp\Rtmp6baP63\downloaded_packages"
+"1",""
+"1","
+"

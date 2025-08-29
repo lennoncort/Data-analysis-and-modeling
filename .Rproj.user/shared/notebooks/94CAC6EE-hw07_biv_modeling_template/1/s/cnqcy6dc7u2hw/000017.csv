@@ -1,0 +1,4 @@
+"0",""
+"0","size.by.fproces <- table(label$Size, label$FormalProces)"
+"0","rcompanion::pairwiseNominalIndependence(size.by.fproces, fisher = FALSE, gtest=FALSE) |> kable(digits = 3) %>%"
+"0","  kable_styling()"

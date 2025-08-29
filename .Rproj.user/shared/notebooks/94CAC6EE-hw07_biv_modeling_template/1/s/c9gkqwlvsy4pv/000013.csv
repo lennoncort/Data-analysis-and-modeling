@@ -1,0 +1,6 @@
+"0","# Expected Values"
+"0",""
+"0","exp <- chisq.test(label$Size, label$FormalProces)$expected"
+"0","chisq.test(label$Size, label$FormalProces)$expected %>%"
+"0","  kable(digits = 2) %>% #round decimals"
+"0","  kable_styling()"

@@ -1,0 +1,4 @@
+"0","model2 <- lm(Insub ~ Disciplinary + FormalProces + Size, data=mydata)"
+"0","model2 |> "
+"0","  tbl_regression(intercept=TRUE) |> "
+"0","  add_glance_table(include = c(adj.r.squared, nobs))"

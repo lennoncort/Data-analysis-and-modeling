@@ -1,0 +1,22 @@
+"0","library(ggplot2); "
+"0","library(dplyr); "
+"0","library(gtsummary)"
+"0","library(performance)"
+"0","library(qqplotr);"
+"2","
+Adjuntando el paquete: ‘qqplotr’
+
+"
+"2","The following objects are masked from ‘package:ggplot2’:
+
+    stat_qq_line, StatQqLine
+
+"
+"0","library(broom);"
+"0","library(knitr)"
+"0","library(kableExtra)"
+"0","library(dotwhisker)"
+"2","Aviso:"
+"2"," package ‘dotwhisker’ was built under R version 4.4.2
+"
+"0","load(here::here(""C:/MATH 615/Data/SSOCS_cln.rdata""))"

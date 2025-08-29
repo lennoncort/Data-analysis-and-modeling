@@ -1,0 +1,8 @@
+"0","mydata %>%"
+"0","  select(Insub, Disciplinary, Program, Size) %>% na.omit() %>% "
+"0","  ggplot(aes(x=Disciplinary, y=Insub)) + "
+"0","  geom_smooth() + geom_point() + "
+"0","  theme_bw() +"
+"0","  facet_grid(Size~Program)"
+"1","[38;5;255m`geom_smooth()` using method = 'loess' and formula = 'y ~ x'[39m
+"

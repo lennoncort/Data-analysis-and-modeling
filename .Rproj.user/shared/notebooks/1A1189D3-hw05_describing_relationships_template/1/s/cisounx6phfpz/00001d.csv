@@ -1,0 +1,4 @@
+"0","ggscatter(label, "
+"0","  x=""Disciplinary"", y = ""Insub"", "
+"0","  add = ""loess"", conf.int = TRUE, "
+"0","  title = ""Insubordinations ~ Disciplinary"")"

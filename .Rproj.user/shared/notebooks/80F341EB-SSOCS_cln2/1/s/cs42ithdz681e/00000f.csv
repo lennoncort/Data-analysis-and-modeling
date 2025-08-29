@@ -1,0 +1,5 @@
+"0","mydata <- mydata %>%"
+"0","  rename(Insub = C0508)"
+"0",""
+"0","mydata_no_outliers <- mydata_no_outliers %>%"
+"0","  rename(Insub = C0508)"

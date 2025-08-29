@@ -1,0 +1,12 @@
+"0","gghistogram(ncbirths, "
+"0","    x = ""gained"", fill = ""gender"", "
+"0","    add_density = TRUE, add=""mean"")"
+"2","Warning:"
+"2"," Using `bins = 30` by default. Pick better value with the argument `bins`.
+"
+"2","Warning:"
+"2"," [38;5;255mRemoved 27 rows containing non-finite outside the scale range (`stat_bin()`).[39m
+"
+"2","Warning:"
+"2"," [38;5;255mRemoved 27 rows containing non-finite outside the scale range (`stat_density()`).[39m
+"

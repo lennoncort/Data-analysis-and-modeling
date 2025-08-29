@@ -1,0 +1,38 @@
+"0","label <- mydata"
+"0",""
+"0","ggviolin(label, "
+"0","  x=""FormalProces"", y = ""Insub"", "
+"0","  color = ""FormalProces"", add = c(""mean"", ""boxplot""))"
+"2","Aviso:"
+"2"," [38;5;255mThe `fun.y` argument of `stat_summary()` is deprecated as of ggplot2 3.3.0.
+[36mℹ[38;5;255m Please use the `fun` argument instead.
+[36mℹ[38;5;255m The deprecated feature was likely used in the [34mggpubr[38;5;255m package.
+  Please report the issue at [3m[34m<]8;;https://github.com/kassambara/ggpubr/issueshttps://github.com/kassambara/ggpubr/issues]8;;>[38;5;255m[23m.
+[90mThis warning is displayed once every 8 hours.[38;5;255m
+[90mCall `lifecycle::last_lifecycle_warnings()` to see where this warning was generated.[38;5;255m[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mThe `fun.ymin` argument of `stat_summary()` is deprecated as of ggplot2 3.3.0.
+[36mℹ[38;5;255m Please use the `fun.min` argument instead.
+[36mℹ[38;5;255m The deprecated feature was likely used in the [34mggpubr[38;5;255m package.
+  Please report the issue at [3m[34m<]8;;https://github.com/kassambara/ggpubr/issueshttps://github.com/kassambara/ggpubr/issues]8;;>[38;5;255m[23m.
+[90mThis warning is displayed once every 8 hours.[38;5;255m
+[90mCall `lifecycle::last_lifecycle_warnings()` to see where this warning was generated.[38;5;255m[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mThe `fun.ymax` argument of `stat_summary()` is deprecated as of ggplot2 3.3.0.
+[36mℹ[38;5;255m Please use the `fun.max` argument instead.
+[36mℹ[38;5;255m The deprecated feature was likely used in the [34mggpubr[38;5;255m package.
+  Please report the issue at [3m[34m<]8;;https://github.com/kassambara/ggpubr/issueshttps://github.com/kassambara/ggpubr/issues]8;;>[38;5;255m[23m.
+[90mThis warning is displayed once every 8 hours.[38;5;255m
+[90mCall `lifecycle::last_lifecycle_warnings()` to see where this warning was generated.[38;5;255m[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 562 rows containing non-finite outside the scale range (`stat_ydensity()`).[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 562 rows containing non-finite outside the scale range (`stat_boxplot()`).[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 562 rows containing non-finite outside the scale range (`stat_summary()`).[39m
+"

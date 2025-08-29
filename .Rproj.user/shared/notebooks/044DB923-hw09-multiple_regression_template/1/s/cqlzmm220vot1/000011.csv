@@ -1,0 +1,3 @@
+"0","model4 <- glm(Training~Disciplinary + Size, "
+"0","              data=data.for.model4, family='binomial')"
+"0","tbl_regression(model4, exponentiate = TRUE, intercept = TRUE)"

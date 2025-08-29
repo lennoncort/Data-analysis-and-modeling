@@ -1,0 +1,23 @@
+"0","ggplot(mydata, aes(x=Insub, y=Participations, fill=Participations)) + "
+"0","      stat_slab(alpha=.5, justification = 0) + "
+"0","      geom_boxplot(width = .2,  outlier.shape = NA) + "
+"0","      geom_jitter(alpha = 0.5, height = 0.05) +"
+"0","      stat_summary(fun=""mean"", geom=""point"", col=""red"", size=4, pch=17) +"
+"0","      ggtitle(""Distribution of Insubordinations cases by Participation Group"") +"
+"0","      theme_bw() + "
+"0","      labs(x="" Log Insubordination"", y = ""Frequency of Participations"") + "
+"0","      theme(legend.position = ""none"")"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 562 rows containing missing values or values outside the scale range
+(`stat_slabinterval()`).[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 562 rows containing non-finite outside the scale range (`stat_boxplot()`).[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 562 rows containing non-finite outside the scale range (`stat_summary()`).[39m
+"
+"2","Aviso:"
+"2"," [38;5;255mRemoved 562 rows containing missing values or values outside the scale range
+(`geom_point()`).[39m
+"

@@ -1,0 +1,172 @@
+---
+title: "Analysis for Poster"
+format: pdf
+editor: visual
+---
+```{r}
+library(sjPlot);
+library(ggpubr);
+library(gtsummary)
+library(ggplot2)
+library(dplyr);
+library(gridExtra); 
+library(ggdist);
+library(here);
+library(performance)
+
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+mydata <- mydata %>%
+  select(Insub, Participations, Disciplinary, FormalProces, Size, Program)
+mydata_nNA <- na.omit(mydata)
+```
+
+# Graph Representation, summaries Bibariate Analysis
+## Insubordinations
+```{r, warning=FALSE}
+ gghistogram(mydata, x = "Insub",
+             add = "mean",
+             fill = "skyblue",
+             add_density = TRUE,
+             xlab = "ln Insub",
+             ylab = "Frequency",
+             title = "Number of Insubordinations After Log Tranform") +
+             ggtitle("Number of Insubordinations After Log Tranform")
+summary(mydata$Insub)
+summary_stats <- as.data.frame(t(summary(mydata$Insub)))
+colnames(summary_stats) <- "Value"
+summary_stats
+```
+
+## Participations
+```{r, warning=FALSE}
+ggplot(mydata, aes(x=Insub, y=Participations, fill=Participations)) + 
+      stat_slab(alpha=.5, justification = 0) + 
+      geom_boxplot(width = .2,  outlier.shape = NA) + 
+      geom_jitter(alpha = 0.5, height = 0.05) +
+      stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+      ggtitle("Distribution of Insubordinations cases by Participation Group") +
+      theme_bw() + 
+      labs(x=" Log Insubordination", y = "Frequency of Participations") + 
+      theme(legend.position = "none")
+result <- mydata %>% 
+  group_by(Participations) %>% 
+  summarize(
+    n      = n(), 
+    mean   = round(mean(Insub, na.rm = TRUE), 3), 
+    median = round(median(Insub, na.rm = TRUE), 3), 
+    sd     = round(sd(Insub, na.rm = TRUE), 3), 
+    IQR    = round(IQR(Insub, na.rm = TRUE), 3)
+  )
+print(result, n = Inf, width = Inf)
+```
+### Anova and POS-OC Turkey
+```{r}
+ANOVA_1 <- aov(Insub ~ Participations, data = mydata) 
+
+anova_1 <- anova(ANOVA_1)
+
+SSG_1 <- anova_1$`Sum Sq`[1]
+SSE_1 <- anova_1$`Sum Sq`[2]
+
+
+R2_1 <- (SSG_1 * 100) / (SSG_1 + SSE_1)
+
+anova_1
+
+R2_1
+```
+
+```{r}
+TukeyHSD(aov(Insub ~ Participations, data=mydata))
+```
+
+## Size
+```{r, warning=FALSE}
+ggplot(mydata, aes(x=Insub, y=Size, fill=Size)) + 
+      stat_slab(alpha=.5, justification = 0) + 
+      geom_boxplot(width = .2,  outlier.shape = NA) + 
+      geom_jitter(alpha = 0.5, height = 0.05) +
+      stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+      ggtitle("Insubordinations ~ Size") +
+      theme_bw() + 
+      labs(x="Insub", y = "Size") + 
+      theme(legend.position = "none")
+```
+```{r}
+mydata %>% 
+  group_by(Size) %>% 
+  summarize(n=n(), 
+            mean   = mean(Insub, na.rm = TRUE), 
+            median = median(Insub, na.rm = TRUE), 
+            sd     = sd(Insub, na.rm = TRUE), 
+            IQR    = IQR(Insub, na.rm = TRUE))
+```
+### Anova and POS-OC Turkey
+```{r}
+ANOVA_2 <- aov(Insub ~ Size, data = mydata) 
+
+anova_2 <- anova(ANOVA_2)
+
+SSG_2 <- anova_2$`Sum Sq`[1]
+SSE_2 <- anova_2$`Sum Sq`[2]
+
+
+R2_2 <- (SSG_2 * 100) / (SSG_2 + SSE_2)
+
+anova_2
+
+R2_2
+```
+
+```{r}
+TukeyHSD(aov(Insub ~ Size, data=mydata))
+```
+
+
+## Program and Formal Proces
+```{r}
+t.test(Insub ~ Program, data=mydata)
+t.test(Insub ~ FormalProces, data=mydata)
+```
+
+
+
+# Model
+```{r}
+model_1 <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program + Size, data = mydata_nNA)
+
+theme_gtsummary_journal(journal = "jama")
+theme_gtsummary_compact()
+
+tbl1 <- model_1 |> 
+  tbl_regression(intercept = TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+tbl1 <- tbl1 |> 
+  modify_table_body(
+    ~ .x |> 
+      mutate(
+        `Interpretation Values` = case_when(
+          !is.na(estimate) ~ (exp(estimate) - 1) * 100, 
+          TRUE ~ NA_real_ 
+        )
+      )
+  ) |> 
+  modify_header(
+    `Interpretation Values` = "**Interpretation Values**" 
+  )
+
+final_table3 <- tbl_merge(
+  tbls = list(tbl1),
+  tab_spanner = c("**Model Results**")
+) |> 
+  modify_table_body(~ .x |> dplyr::arrange(row_type == "glance_statistic")) |> 
+  modify_caption("**Model Comparison**")
+
+final_table3
+```
+
+```{r fig.width=10, fig.height=10}
+check_model(model_1)
+```
+

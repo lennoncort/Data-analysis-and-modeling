@@ -1,0 +1,5 @@
+"0","model1 <- lm(Insub ~ Disciplinary + FormalProces, data=mydata)"
+"0","# check sign of coefficients"
+"0","model1 |> "
+"0","  tbl_regression(intercept=TRUE) |> "
+"0","  add_glance_table(include = c(adj.r.squared, nobs))"

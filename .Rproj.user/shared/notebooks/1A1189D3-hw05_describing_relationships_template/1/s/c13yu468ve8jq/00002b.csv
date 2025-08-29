@@ -1,0 +1,3 @@
+"0","label %>% "
+"0","  select(Participation,FormalProcess) %>%"
+"0","  tbl_summary(by = ""Participation"")"

@@ -1,0 +1,4 @@
+"0","# create a table() of the data to check for out of range variables"
+"0","mydata %>%"
+"0","mutate(C0196=factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c(""0-25%"",""26-50%"",""51-75%"","
+"0"," ""76-100%"",""school does not offer"")))"

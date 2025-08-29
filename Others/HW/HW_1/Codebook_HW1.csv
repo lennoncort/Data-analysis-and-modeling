@@ -1,0 +1,5 @@
+Variable,Label,Type,Response Codes
+ID,identification,unique identifier,
+WEIGHT,weight,quantitative,(1-150) kg
+SMOKE,do the patient smoke?,categorical,0=no  1=yes
+AGE,age,quantitative,(0-120) years

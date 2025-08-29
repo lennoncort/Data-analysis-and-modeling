@@ -1,0 +1,5 @@
+"0","label %>% "
+"0","  select(Participation,FormalProcess) %>%"
+"0","  tbl_summary(by = ""Participation"")"
+"1","[38;5;255m[34m2560[38;5;255m missing rows in the [34m""Participation""[38;5;255m column have been removed.[39m
+"

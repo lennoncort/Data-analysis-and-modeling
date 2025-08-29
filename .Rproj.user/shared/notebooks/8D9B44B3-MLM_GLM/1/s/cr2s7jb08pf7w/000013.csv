@@ -1,0 +1,3 @@
+"0","tidy(model3) |> kable(digits=3) |>"
+"0","    kable_styling(full_width = FALSE) |>"
+"0","  row_spec(0, bold = TRUE, background = ""gray"", color = ""white"")"

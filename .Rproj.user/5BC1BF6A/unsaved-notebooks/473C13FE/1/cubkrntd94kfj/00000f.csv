@@ -1,0 +1,5 @@
+"0","mydata_nNA <- na.omit(mydata)"
+"0",""
+"0","model_1 <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program + Size, data = mydata_nNA)"
+"0",""
+"0","model_2 <- lm(Insub ~ FormalProces*Size + Participations*Size + Disciplinary  + Program, data = mydata_nNA)"

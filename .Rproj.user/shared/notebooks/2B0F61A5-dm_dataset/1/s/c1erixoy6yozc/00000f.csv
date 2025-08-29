@@ -1,0 +1,6 @@
+"0","mydata %>%"
+"0","  mutate(C0190 = factor(C0190, levels = c(1, 0), labels = c(""Yes"", ""No""))) %>%"
+"0","  ggplot(aes(x = C0190)) +"
+"0","  geom_bar(fill = ""lightblue"", color = ""black"") +"
+"0","  labs(x = ""Response"", y = ""Frequency"", title = ""Distribution of Yes and No"")"
+"0",""

@@ -1,0 +1,361 @@
+---
+title: "HW 09: Fitting Multiple Regression models"
+author: YOUR NAME HERE
+execute:
+  echo: true
+  warning: false
+  message: false
+format: 
+  pdf: 
+    toc: false
+---
+
+```{r}
+library(gtsummary)
+library(performance)
+library(ggplot2)
+library(ggExtra)
+library(kableExtra)
+library(dplyr);
+library(broom);
+library(knitr)
+library(MuMIn)
+
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+```
+
+# Part 1 - Model fitting & Interpretation
+
+## **Model 1** Multiple Linear Regression
+
+### 1. Define your variables and write the mathematical model.
+
+* Let $y$ be the quantitative outcome measure of ....
+* Let $x_{1}$ be the quantitative predictor variable of .... 
+* Let $x_{2}$ be a binary indicator of .... 
+
+$$y = \beta_{0} + \beta_{1}x_{1} + \beta_{2}x_{2}$$
+### 2. Visualize and describe the relationships. Make a statement whether or not you think a relationship exists. 
+
+```{r}
+#| fig-width: 4
+#| fig-height: 4
+
+
+```
+
+
+### 3. Fit the model and create a summary table. 
+
+```{r}
+model1 <- lm(Insub ~ Disciplinary + FormalProces, data=mydata)
+# check sign of coefficients
+model1 |> 
+  tbl_regression(intercept=TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, nobs))
+```
+
+
+### 4. Interpret ALL regression coefficients
+
+* $b_{0}$: 
+* $b_{1}$: 
+* $b_{2}$: 
+
+### 5. Assess model fit
+
+```{r fig.width=10, fig.height=10}
+
+check_model(model1)
+
+```
+
+----
+
+## **Model 2** Multiple Linear Regression with a Categorical Predictor
+
+### 1. Define your variables and write the mathematical model.
+
+*  Let **C0508** ($y$) the cuantitative outcome that measures the number of insubordination cases in each school **(Insub)**. This varaible is very right skewed, and so has been lo-transformed as we seen in the last asignment, also 0 values have been removed.
+*  Let **DISINS08** ($x_{1}$) be the quantitative predictor variable that measures the amount of disciplinary actions recorded in each school **(Disciplinary)**. This also has been log-transformed. In general, eery quantitative varaible that we are using has been log-transformed due to their high right skew behabiour.
+*  Let **C0190** ($x_{2}$) be a binary indicator of formal process to obtain parental input **(FormalProces)**. $x_{2} = 1$ when "FormalProces = yes" and $x_{2} = 0$ when "FormalProces = no". This last one will be our **Reference Group**.
+
+*  Let **FR_SIZE** ($x_{j},(j>2)$) be the Categorical predictor: Size of schools. This variable has a special feature in the model. It is a **confounding variable**, that is, it is related to both the response variable $y$ and the explanatory variable $x_{1}$, which could lead to an erroneous interpretation of the causal relationship between variables, since part of the effect that seems to be due to the independent variable could be caused by the confounding variable. That is, the relationship between the number of reports and cases of insubordination could be confounded by Size variable since, for example, the larger the size of the school, the greater the number of staff to control the number of reports with respect to cases of insubordination. It is also clear that the larger the number of students, the more likely the frequency of insubordination cases is.
+
+Thus, since this variable is divided into the 4 groups explained previously (“<300”, “300-499”, “500-999”, “>1000”), with <300 being the reference group, these will be the parameters of the new model:
+  - Let $x_{3}=1$ when Size="300-499", and 0 otherwise.
+  - Let $x_{4}=1$ when Size="500-999", and 0 otherwise.
+  - Let $x_{5}=1$ when Size=">1000", and 0 otherwise.
+
+The mathematical model would look like: 
+
+$$ln(y) = \beta_{0} + \beta_{1}ln(x_{1}) + \beta_{2}x_{2}+ \beta_{3}x_{3}+ \beta_{4}x_{4}+ \beta_{5}x_{5}$$
+
+
+
+### 2. Visualize and describe the relationships. Make a statement whether or not you think a relationship exists. 
+
+```{r}
+mydata %>%
+  select(Insub, Disciplinary, Program, Size) %>% na.omit() %>% 
+  ggplot(aes(x=Disciplinary, y=Insub)) + 
+  geom_smooth() + geom_point() + 
+  theme_bw() +
+  facet_grid(Size~Program)
+
+mydata %>%
+  select(Insub, Disciplinary, Program, Size) %>% 
+  na.omit() %>% 
+  ggplot(aes(x=Disciplinary, y=Insub)) +  # No asignamos color aquí para los puntos
+  geom_smooth(aes(color=Program)) +  # Mantén el color de la línea de tendencia según Program
+  geom_point(color = "black") +  # Establece los puntos en negro
+  theme_bw() +
+  facet_grid(Size ~ Program) + 
+  labs(title = "Insubordination vs Disciplinary by School Size and Program variable",
+       x = "Disciplinary",
+       y = "Insubordination",
+       color = "Program Implementation") +  # Leyenda para el color de la línea
+  theme(legend.position = "bottom")
+
+
+```
+It can be seen how the cases of insubordination and the disciplinary reports made follow a positive linear relationship for all school sizes exposed. Furthermore, no differences appear to exist between groups where formal feedback processes are provided to parents of students.
+
+### 3. Fit the model and create a summary table. 
+
+```{r}
+model2 <- lm(Insub ~ Disciplinary + FormalProces + Size, data=mydata)
+model2 |> 
+  tbl_regression(intercept=TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, nobs))
+```
+
+
+### 4. Interpret ALL regression coefficients
+```{r}
+# both positive
+# multiply by 100 so I can interpret as a percent
+pct.chg <- (exp(coef(model2))-1) * 100
+# extract confidence interval, do the same transformation
+ci <-  (exp(confint(model2))-1) * 100
+# extract p-values and apply a formatting
+pvals <- broom::tidy(model2)$p.value
+# stick them all together into a table
+mod2.table <- cbind(pct.chg, ci, pvals)
+# display table, drop first row.
+knitr::kable(mod2.table[-1,], digits = 3)|>
+    kable_styling(full_width = FALSE) |>
+  row_spec(0, bold = TRUE, background = "gray", color = "white")
+```
+
+A brief reminder that both the response variable and the explanatory variable have been log-transformed. Thus their interpretation follows the structure that a 1-unit change in my (quantitative) variable $x$ produces a relative change in $y$ equal to $(e^beta-1)*100$%. As for the categorical variables, they follow the structure of “with respect to the reference group (for example in the case schools Size with <300 students) when moving to the group with ‘x’ students, my varaible $y$ varies by $(e^beta-1)*100$%”.
+
+* $\beta_{1}$: For a change in 1 unit of Disciplinary actions, the variable Insubordinations increase significantly  (p-val<0.001) in a 151.66%(147.67%,155.7%).
+* $\beta_{2}$: The act of providing a formal opinion process to parents decreases the value of the number of insubordinations by 2% (-3%,6.6%), however this variable is not significant (p-val=0.421).
+* $\beta_{3,4,5}$: Varying the size of the schools with respect to the smallest group (<300) causes the number of insubordinations to increase by 6%(-17%,4%), 15%(5%,26%) and 25%(14%,38%) for the groups “300-499, 500-999 and >1000” respectively. However, only the last two groups show an adequate significance level with p-val=0.002 and p-val<0.001 respectively. 
+
+### 5. Assess model fit
+```{r fig.width=10, fig.height=10}
+check_model(model2)
+```
+It can be observed how this model meets the conditions of linearity and normality of the residuals (except for a non-linear behavior in the right extreme of the residuals). The heteroscedasticity condition is not met because the variance follows a decreasing and not a constant trend.
+
+On the other hand, the collinearity analysis shows positive results, showing that the explanatory variables present low levels of collinearity between them, with the FormalProces variable showing the highest level. Due to this and the reduced significance of this variable, we should consider eliminating it from the model.
+
+Finally, the posterior predictive check fits very well to the variables introduced in the model, showing how the model captures the behavior of the variables correctly. We can see how we have eliminated the bimodal character by eliminating the 0 values of the quantitative varaibles.
+
+----
+
+## **Model 3** Log Transformed Response 
+
+### 1. Define your variables and write the mathematical model.
+- Let **C0508** ($y$) the cuantitative outcome that measures the number of insubordination cases in each school **(Insub)**. This varaible is very right skewed, and so has been lo-transformed as we seen in the last asignment.
+- Let **DISINS08** ($x_{1}$) be the quantitative predictor variable that measures the amount of disciplinary actions recorded in each school **(Disciplinary)**. This also has been log-transformed. In general, eery quantitative varaible that we are using has been log-transformed due to their high right skew behabiour.
+- Let **C0190** ($x_{2}$) be a binary indicator of formal process to obtain parental input **(FormalProces)**. $x_{2} = 1$ when "FormalProces = yes" and $x_{2} = 0$ when "FormalProces = no". This last one will be our **Reference Group**.
+$$ln(y) = \beta_{0} + \beta_{1}ln(x_{1}) + \beta_{2}x_{2}$$
+
+
+### 2. Visualize and describe the relationships. Make a statement whether or not you think a relationship exists.
+```{r}
+plot3 <- mydata %>%
+  select(Insub, Disciplinary, FormalProces) %>% na.omit() %>% 
+  ggplot(aes(x=Disciplinary, y=Insub, color = FormalProces)) + 
+  geom_smooth() + geom_point() + 
+  theme_bw()  + 
+   theme(legend.position = "bottom")
+
+ggMarginal(plot3, type = "density", 
+           groupColour = TRUE,
+           groupFill = TRUE)
+```
+ 
+There appears to be a positive and linear trend between the number of insubordinations in each school and the number of disciplinary actions recorded. The trend for the group of the parents that receive a formal process input and the trend for those who doesn´t looks almost the same. We can expect that if parents receive a formal process input or not, there is no significant impact in the number of insubordination in each school.
+
+### 3. Fit the model and create a summary table. 
+```{r}
+model3 <- glm(Insub ~ Disciplinary + FormalProces, data=mydata)
+# check sign of coefficients
+coef(model3)
+confint(model3)
+tidy(model3)
+```
+
+
+
+
+### 4. Interpret non-intercept regression coefficients
+```{r}
+# both positive
+# multiply by 100 so I can interpret as a percent
+pct.chg <- (exp(coef(model3))-1) * 100
+# extract confidence interval, do the same transformation
+ci <-  (exp(confint(model3))-1) * 100
+# extract p-values and apply a formatting
+pvals <- broom::tidy(model3)$p.value
+# stick them all together into a table
+mod3.table <- cbind(pct.chg, ci, pvals)
+# display table, drop first row.
+knitr::kable(mod3.table[-1,], digits = 3)|>
+    kable_styling(full_width = FALSE) |>
+  row_spec(0, bold = TRUE, background = "gray", color = "white")
+```
+* $\beta_{1}$: For a change in 1 unit of Disciplinary actions, the variable Insubordinations increase significantly  (p-val<0.001) in a 156%(152%,160%).
+* $\beta_{2}$: The act of providing a formal opinion process to parents decreases the value of the number of insubordinations by 1.1% (-3.8%,5.8%), however this variable is not significant (p-val=0.651).
+
+
+### 5. Assess model fit
+
+```{r fig.width=10, fig.height=10}
+check_model(model3)
+```
+The only notable difference of this model with respect to the previous one is the high collinearity between the explanatory variables. This collinearity was not observed in the previous model and, as far as we can see, it can be resolved with the inclusion of the Size variable.
+----
+
+## **Model 4** Logistic Regression
+
+### 1. Define your variables and write the mathematical model.
+
+* Let $y$ be a binary indicator for provide training/assistance to parents, una nueva varaible no incluidahasta el momento (C0192 in the codebook)  la cual hemos llamado "Training"
+* Let $p$ be la probabilidad de que los padres reciban un entrenamiento/asistencia.
+* Let **DISINS08** ($x_{1}$) be the quantitative predictor variable that measures the amount of disciplinary actions recorded in each school **(Disciplinary)**. 
+* Let **C0190** ($x_{2}$) be a binary indicator of formal process to obtain parental input **(FormalProces)**. $x_{2} = 1$ when "FormalProces = yes" and $x_{2} = 0$ when "FormalProces = no".
+
+$$log\Big(\frac{p}{1-p}\Big) \sim \beta_{0} + \beta_{1}x_{1} + \beta_{1}x_{2}$$
+
+### 2. Visualize and describe the relationships. Make a statement whether or not you think a relationship exists. 
+
+```{r}
+data.for.model4 <- mydata %>% 
+  select(Training, Disciplinary, Size) %>%
+  mutate(Training_cat = factor(Training, 
+           labels = c("Parents don´t receive assistace", "Parents receive assistace"))) %>%
+  na.omit()
+
+ggpubr::ggdensity(data.for.model4, x = "Disciplinary", 
+                  fill = "Training_cat", facet.by = "Size")
+```
+The graph shows how disciplinary acts (Disciplinary) are distributed according to whether parents receive assistance (blue) or not (pink),  by school size (Size). In schools(<300), parents who receive assistance tend to show fewer disciplinary acts, because a lower peak in the blue distribution. In medium schools (300-499 and 500-999), the distributions are more similar between the two groups, indicating smaller differences in disciplinary acts between receiving or not receiving attendance. Finally, in schools(>1000), the category of parents receiving attendance shows greater dispersion, but the peaks are comparable, suggesting greater variability in this group. In general, attendance seems to be associated with a reduction in disciplinary acts in larger schools, while this effect is less evident in smaller schools.
+
+### 3. Fit the model and create a summary table. 
+
+```{r}
+model4 <- glm(Training~Disciplinary + Size, 
+              data=data.for.model4, family='binomial')
+tbl_regression(model4, exponentiate = TRUE, intercept = TRUE)
+```
+
+### 4. Interpret ALL regression coefficients
+
+* $OR_{Intercept}=0.51 (95% CI: 0.35,0.75),p<0.001$: The odds ratio indicates that, in the base category (Size > 300) and with Disciplinary = 0, the odds of parents receiving assistance are 49% lower (1,0.51) than the odds of not receiving assistance. This effect is statistically significant. 
+* $OR_{Disciplinary}=0.99 (95% CI: 0.93,1.06),p=0.77$: A change in the number of disciplinary acts does not have a statistically significant effect on the odds of parents receiving assistance, since the confidence interval includes 1 and the p-value is high.
+* $OR_{Size:300-499}=1.21(95% CI: 0.79,1.88),p=0.38$: The odds of receiving assistance are 21% higher compared to schools(<300), but this effect is not significant.
+* $OR_{Size:500-999}=1.36(95% CI: 0.93,2.02),p=0.12$: The probability of receiving assistance is 36% higher, but this is also not significant.
+* $OR_{Size:>1000}=1.78(95% CI: 1.20,2.68),p=0.005$: The odds of receiving assistance are 78% higher compared to large schools(>300), and this effect is statistically significant.
+
+### 5. Assess model fit
+
+```{r}
+# Calculate predicted probabilities
+p.hat <- predict(model4, type='response')
+# combine these predictions onto the data used for the model
+## note these have to have the same dimension. If you have missing
+## data you will need to use model4$model as the data
+model.pred.data <- cbind(data.for.model4, p.hat)
+
+ggplot(model.pred.data, aes(x=Training_cat, y=p.hat, fill=Training_cat)) +
+      geom_violin(alpha=.4) + geom_jitter(alpha =.5, width=.2) + 
+      scale_fill_viridis_d(guide=FALSE)
+```
+The graph shows that the predicted probabilities (p) are mostly uniform and concentrated near 0.4, reflecting that the model does not capture large differences between the groups in the Training variable. This could be due to the lack of significant effects of the predictor variables (Disciplinary and Size) on the probability of receiving assistance. 
+
+```{r}
+model_performance(model4, metrics = "PCP")
+```
+This value so close to 50% is telling us that our model is not much better than throwing a modena in the air. That is, its predictive power is completely random.
+
+## Part II Model Comparison
+
+
+> I left the code here for you. Once you update your model names (if needed) then remove the "eval = FALSE" code chunk option and this should run.
+
+```{r}
+#pseudo-adj.R2
+
+adj_r2_model2 <- summary(model2)$adj.r.squared
+adj_r2_model3 <- 1 - (summary(model3)$deviance / summary(model3)$null.deviance)
+
+adj_r2_table <- tibble(
+  Model = c("Model 2 (lm)", "Model 3 (glm)"),
+  Adj_R2 = c(adj_r2_model2, adj_r2_model3)
+)
+
+adj_r2_table
+
+```
+
+
+```{r}
+#|  eval: false
+# set some nice themes
+theme_gtsummary_journal(journal = "jama")
+theme_gtsummary_compact()
+
+tbl2 <- model2 |> 
+  tbl_regression(intercept = TRUE) |> 
+  add_glance_table(include = c(AIC, BIC, nobs))
+
+tbl3 <- model3 |> 
+  tbl_regression(intercept = TRUE) |> 
+  add_glance_table(include = c(AIC, BIC, nobs))
+
+
+tbl_merge(
+  tbls = list(tbl2, tbl3),
+  tab_spanner = c("**Model 2**", "**Model 3**")) |>
+  modify_table_body(~.x |>
+          dplyr::arrange(row_type == "glance_statistic"))
+
+```
+
+```{r}
+# set some nice themes
+theme_gtsummary_journal(journal = "jama")
+theme_gtsummary_compact()
+
+tbl1 <- model1 |> 
+  tbl_regression(intercept=TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+tbl2 <- model2 |> 
+  tbl_regression(intercept=TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+tbl_merge(
+  tbls = list(tbl1, tbl2),
+  tab_spanner = c("**Model 1**", "**Model 2**")) |>
+  modify_table_body(~.x |>
+          dplyr::arrange(row_type == "glance_statistic"))
+```
+
+
+

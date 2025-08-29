@@ -1,0 +1,4 @@
+"0",""
+"0","sjPlot::plot_frq(mydata$Size, "
+"0","                   title = ""Size Distribution"") +"
+"0","                   xlab(""response"")"

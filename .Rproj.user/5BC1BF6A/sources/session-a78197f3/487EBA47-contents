@@ -1,0 +1,454 @@
+---
+title: "Bivariate Modeling Assignment"
+author: "Pablo Herrador"
+format: pdf
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+
+```{r}
+library(ggplot2); 
+library(dplyr); 
+library(knitr); 
+library(ggdist);
+library(scales); 
+library(gridExtra); 
+library(sjPlot); 
+library(gtsummary);
+library(ggpubr);
+library(kableExtra);
+library(epiR);
+library(rcompanion);
+library(ggExtra);
+library(patchwork)
+
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+```
+
+
+# (Q ~ B) Two sample T-Test for Independent Groups
+
+1. **Identify response and explanatory variables**<b>
+
+For this section, we will compare the variables 'Insub' (C0508 in the codebook), a quantitative variable, and 'FormalProcess' (C0190 in the codebook), a binary variable. The first represents the number of acts of insubordination in each institute, and the second corresponds to whether parents undergo a formal process when participating in schools.
+
+2. **Visualize and summarise bivariate relationship** 
+
+
+
+```{r}
+label <- mydata
+
+ggviolin(label, 
+  x="FormalProces", y = "Insub", 
+  color = "FormalProces", add = c("mean", "boxplot"))
+
+ggviolin(mydata_no_outliers, 
+  x="FormalProces", y = "Insub", 
+  color = "FormalProces", add = c("mean", "boxplot"))
+```
+The violin graph shows the same variables but to which the IQR method has been applied in order to be visualized. The calculation and testing of hypotheses is carried out with the variables without this method. Thus we can see that they show a very similar distribution. Both the quartiles and the means, median and distribution of outliers are very similar, with both groups showing almost identical symmetry right skewed.
+
+```{r}
+summary_QB <- label %>%
+  group_by(FormalProces) %>%
+  summarise(mean_insub = mean(Insub, na.rm = TRUE),
+            sd_insub = sd(Insub, na.rm = TRUE),
+            var_insub = var(Insub, na.rm = TRUE),
+            iqr_insub = IQR(Insub, na.rm = TRUE),
+            min_insub = min(Insub, na.rm = TRUE),
+            max_insub = max(Insub, na.rm = TRUE),
+            count = n())
+
+print(summary_QB)
+```
+In the table, it can be observed that the mean of the variable Insubordinations in the positive cases of FormalProcess is higher ($\mu_{1}=99.8$) than in the negative cases ($\mu_{2}=73.9$), as is the median (404.8 and 239.8, respectively).
+
+
+3. **Write the relationship you want to examine in the form of a research question.**
+
+After analyzing the presented data, our goal is to observe whether there is any difference between the means of the variable Insubordinations for the positive and negative cases of the variable FormalProcess. To do this, the null hypothesis of our experiment is that the means of the variable Insubordinations for the positive and negative cases of the variable FormalProcess are equal.
+
+$H_{0}: \mu_{1} - \mu_{2} = 0$ 
+
+And the alternative hypothesis is that they are different.
+ 
+$H_{A}: \mu_{1} - \mu_{2} \neq 0$
+
+
+
+4. **State and justify the analysis model. Check assumptions.**
+
+For this particular experiment, we are comparing the means between two independent groups: the cases of insubordination for parents who receive a formal process and the cases for those who do not. The justification for the model follows these characteristics:
+
+  - The groups are independent since there is no middle ground between receiving or not receiving a formal process.
+  - Since the sample exceeds 2,500 cases, thanks to the Central Limit Theorem (as we verified in class), we can assume that the difference in means is normally distributed.
+  - Since each sample belongs to educational institutions, we can assume independence between them.
+  - Finally, regarding the variances, they present a difference greater than 2, specifically 2.8, which is a drawback for our model.
+
+5. **Conduct the test and make a decision about the plausibility of the alternative hypothesis.**
+```{r}
+t.test(Insub ~ FormalProces, data=label)
+```
+ There is strong evidence in favor of the alternative hypothesis. The interval for the differences (0.78, 51.06) does not contain zero and the p-value = .043.
+
+6. **Write a conclusion in context of the problem that includes a point estimate, confidence interval, and p-value.**
+
+We have studied the existence of a significant difference between the means of the groups of cases of Insubordinations that receive a formal process by parents or do not. We can conclude that both means ($\mu_{1}=99.8$ and $\mu_{2}=73.9$) present significant differences. 
+On the one hand, the p-value returns a value of 0.043, which is lower than the common value of 0.05, which allows us to reject the null hypothesis that there is no difference between the means. Furthermore, the 95% CI is in the range (-51.06, -0.78) and does not include zero. However, it must be noted that this range is very wide, this tells us that there is great uncertainty about how different the two means are. This may be due to the great variability of the data due to the presence of outliers that we have already mentioned. An improvement of this t-test could be to compare the means for each group of schools according to their size.
+These findings highlight a significant relationship between formal parental involvement in the school process and the occurrence of insubordination.
+\newpage
+
+# (Q ~ C) Analysis of Variance
+
+
+1. **Identify response and explanatory variables**
+
+
+For the ANOVA test that will be conducted in this section, the outcome or response variable chosen is the variable Insubordination, which is the same as described in the previous section for the t-test. As a covariate or explanatory variable, the variable Participations (C0196 in the codebook) has been selected. This is a categorical variable with frequency groups ('0-25%', '26-50%', '51-75%', '76-100%', and 'school does not offer'), therefore, our ANOVA test will have a degrees of freedom between groups of 4 ($df_{G}=I-1$). We expect to observe some difference between the means of all the groups; specifically, our thesis proposes that there should be fewer cases of insubordination in the higher frequency groups, although this last thing cannot be verified with this study.
+
+2. **Visualize and summarise bivariate relationship** 
+
+Again, it should be clarified that the summary of the data is performed using the dataset created with the variables without being cleaned, and the graph, for the sake of a more "user-friendly" visualization, has been created with the dataset of these variables after applying the IQR method. I emphasize that to better analyze these variables, the size of the schools must be taken into account.
+
+```{r}
+label %>% 
+  group_by(Participations) %>% 
+  summarize(n=n(), 
+            mean   = mean(Insub, na.rm = TRUE), 
+            median = median(Insub, na.rm = TRUE),
+            var_insub = var(Insub, na.rm = TRUE),
+            sd     = sd(Insub, na.rm = TRUE), 
+            IQR    = IQR(Insub, na.rm = TRUE))
+
+mydata_no_outliers %>% 
+  group_by(Participations) %>% 
+  summarize(n=n(), 
+            mean   = mean(Insub, na.rm = TRUE), 
+            median = median(Insub, na.rm = TRUE),
+            var_insub = var(Insub, na.rm = TRUE),
+            sd     = sd(Insub, na.rm = TRUE), 
+            IQR    = IQR(Insub, na.rm = TRUE))
+```
+
+At a first look at the table, it seems that our initial thesis holds, as we observe a decrease in the mean number of insubordinations for the low-frequency groups (151.04 and 131.14) regarding parental participation. This mean decreases as we move up through the frequency groups (44.74 in the 76-100% frequency group). This is positive for our thesis; however, upon examining the standard deviation and the IQR, we can also conclude that there is notable variability in the data for these low-frequency groups (a sd if 524 and 464 cases and 98 and 102 of IQR respectively for the firs two groups). This suggests the presence of outliers in these groups of our variable 'Insub', it is said, the spread of the data is too much higher than the last groups with a 72 and 27 of IQR.
+
+```{r chunk_name, eval = TRUE}
+ggplot(mydata, aes(x=Insub, y=Participations, fill=Participations)) + 
+      stat_slab(alpha=.5, justification = 0) + 
+      geom_boxplot(width = .2,  outlier.shape = NA) + 
+      geom_jitter(alpha = 0.5, height = 0.05) +
+      stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+      ggtitle("Insubordinations ~ Participations") +
+      theme_bw() + 
+      labs(x="Insub", y = "Participations") + 
+      theme(legend.position = "none")
+
+ggplot(mydata_no_outliers, aes(x=Insub, y=Participations, fill=Participations)) + 
+      stat_slab(alpha=.5, justification = 0) + 
+      geom_boxplot(width = .2,  outlier.shape = NA) + 
+      geom_jitter(alpha = 0.5, height = 0.05) +
+      stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+      ggtitle("Insubordinations ~ Participations") +
+      theme_bw() + 
+      labs(x="Insub", y = "Participations") + 
+      theme(legend.position = "none")
+
+```
+
+3. **Write the relationship you want to examine in the form of a research question using symbols and words.**
+
+Let $\mu_{1}$ be the true mean of the group $(0-24\%)$
+Let $\mu_{2}$ be the true mean of the group $(25-44\%)$
+Let $\mu_{3}$ be the true mean of the group $(45-74\%)$
+Let $\mu_{4}$ be the true mean of the group $(75-100\%)$
+Let $\mu_{5}$ be the true mean of the group (School does not offer)
+
+As mentioned at the beginning of the section, the study will investigate whether there are differences between the means of at least one of the groups of the variable Participations. To do this, an ANOVA test will be conducted, where the null hypothesis will be that there are no differences between the means of the different groups of the explanatory variable.
+
+$H_{0}: \mu_{1} = \mu_{2} = \mu_{3} = \mu_{4} = \mu_{5}=$
+
+Therefore, our alternative hypothesis will be that there are differences in at least one of these means:
+
+$H_{A}:$ At least one $\mu_{j}$ is different
+
+So, for null hypothesis, there is no association between number of insubordination cases in schools and if parents participate more or less in the schools activities; and the Alternate Hypothesis, there is association between them.
+
+4. **State and justify the analysis model. Check assumptions.**
+
+  - As in the first study Q ~ B, we assume an independency between groups since every sample is a different school and hece, an independent               observation.
+  
+  - Following the same rule, the Central Limit Theorem, we can assume a normal distributions of insubordiantion cases within each groupe of the           Participation varaible.
+  
+  - Unfortunatly we can say that the variance between groups are simmilar. This is something that we have to fix studying separetly echa size-school      group.
+
+5. **Conduct the test and make a decision about the plausibility of the alternative hypothesis.**
+ 
+```{r}
+ANOVA_1 <- aov(Insub ~ Size, data = mydata) 
+#ANOVA_2 <- aov(Insub ~ Size, data = mydata_no_outliers)
+
+anova_1 <- anova(ANOVA_1)
+#anova_2 <- anova(ANOVA_2)
+
+SSG_1 <- anova_1$`Sum Sq`[1]
+SSE_1 <- anova_1$`Sum Sq`[2]
+
+#SSG_2 <- anova_2$`Sum Sq`[1]
+#SSE_2 <- anova_2$`Sum Sq`[2]
+
+R2_1 <- (SSG_1 * 100) / (SSG_1 + SSE_1)
+#R2_2 <- (SSG_2 * 100) / (SSG_2 + SSE_2)
+
+anova_1
+#anova_2
+
+R2_1
+#R2_2
+```
+The p-value is very small (3.14e-06), so there is evidence to support $H_{a}:$ at least one mean is different. At least until we see the Coefficient of Determination which is telling us that only the 1% (4% without outliers) of the variable Insub can be explained by the groups of Participations.
+
+### Turkey HSD
+```{r}
+TukeyHSD(aov(Insub ~ Size, data=mydata))
+```
+Observing this results and the p-values we can conclude that the only different group from the rest of them (except from "School does not offer") is where most of the parents participate. We can see how this group, in average is smaller than the rest. 48, 58 and 86 cases (average) of insubordination less than 51-75%, 0-25% and 26-50% respectively. Again, the trust in this result taking in count the variance ratio is weak.
+
+6. **Write a conclusion in context of the problem that includes a point estimate, confidence interval, and p-value.**
+
+The ANOVA analysis showed a significant effect of the Participation groups on the level of Insubordination (F(4, 2555) = 7.78, p < 0.0001), indicating statistically significant differences in the means of *Insubordination among the different Participation groups. However, the results giving by the C.D. tell us that our model is not really explaining something
+
+The mean square for Participation is 912,990, suggesting considerable variability among the group means. The obtained p-value (3.14e-06) is much lower than the common alpha level of 0.05, leading to the rejection of the null hypothesis and suggesting that at least one group has a mean of Insubordination that is significantly different.
+
+In conclusion, the results of the ANOVA demonstrate that levels of Insubordination vary significantly among the Participation groups, indicating that participation influences insubordination in the studied population. In particular, the group where parents participation has the largest frequency present in average a significant ammount of insubordiantion casses less than the others.
+
+All of this results, looking the significance parameters, seem to be good for the tesis. However, due to the big differences between the variances and the poor result of the Coeff. of Determination, we should dig more in other ways to: or data treatment; or type of model analysis for groups with differences in their variances.
+
+\newpage 
+ 
+# (B ~ C) Chi-Square test of Association
+
+1. **Identify response and explanatory variables**
+
+For the Z-test that will be conducted in this section, the following two variables have been chosen:
+
+  - As the **response variable or outcome variable**, FormalProcess (Binary) will be used, which has already been described in this task.
+  - As an **explanatory variable or covariate**, a new variable will be introduced. The variable Size (FR_SIZE in the codebook) is a categorical variable that groups the different educational centers. Thus, we find 4 groups ("small", "moderate", "considerable", "large"), which correspond to the volume of students ("<300", "300-499", "500-999", ">1000") respectively.
+
+In this way, the study will explore whether the size of the schools, in terms of student volume, affects the development of formal processes offered to parents by the schools. This variable relationship does not directly respond to the main thesis of the project but aims to observe the relationships between the variables analyzed and the size of the educational centers. This is due to the significant differences observed in the standard deviations of the variables analyzed so far. Therefore, the intention is to highlight whether we should begin treating the study data considering this moderating or globally influential variable.
+
+2. **Visualize and summarise bivariate relationship** 
+
+```{r}
+label %>% 
+  select(Size,FormalProces) %>%
+  tbl_summary(by = "Size")
+```
+
+```{r}
+label %>% 
+  count(Size, FormalProces) %>% 
+  na.omit() %>%
+  group_by(Size)%>%
+  mutate(p = n/sum(n)*100) %>% 
+ggplot(aes(x=Size, y=p, fill=FormalProces, 
+           label = paste0(round(p, 1), "%"))) + 
+  geom_col() + theme_bw() + 
+  scale_fill_discrete(name = "") + 
+  geom_text(position=position_stack(0.5)) + 
+  ylab("FormalProces") + 
+  xlab("Size")
+```
+
+As seen in the table, the groups ranging from "small" to "considerable" schools show similar distributions regarding whether parents receive a Formal Process or not. The "large" group appears to present a more noticeable difference, with 63% of positive responses to the "FormalProces" variable. It is worth noting that this last group, along with the "considerable" group, have the highest sample volume, representing together almost 70% of the total (31.1% and 38.8% respectively). This data can be observed in the lower graph, "Size Distribution".
+
+```{r}
+sjPlot::plot_frq(label$Size, 
+                   title = "Size Distribution") +
+                   xlab("Size")
+```
+
+
+3. **Write the relationship you want to examine in the form of a research question using symbols and words.**
+
+For this analysis, the null hypothesis $H_{0}$ corresponde to: "The proportion of schools with formal Proces is the same across all levels of school´s size".
+On the other hand, the alternative hypothesis $H_{A}$ correspond to: "At least on of the school´s size groups has a different proportion of ForamlProces compared to the other general health groups".
+
+$H_{0}: p_{1} = p_{2} = p_{3} = p_{4}$   
+
+$H_{A}:$ At least on $p_{j}$ is different 
+
+  
+4. **State and justify the analysis model. Check assumptions.**
+
+For this statistic test there are three assumptions that they have to be tested:
+
+  - Firs is the independence of the data; since each sample is a different school, this assumption can be checked.
+  
+  - Again the Central Limit Theorem is accomplished, the dataset is large enough.
+  
+  - The expected values $E_{ij} \geq 5$ for at least the 80% of the cells. As we see in the table bellow, the 100% of the cells accomplish this assumption.
+
+```{r}
+# Expected Values
+
+exp <- chisq.test(label$Size, label$FormalProces)$expected
+chisq.test(label$Size, label$FormalProces)$expected %>%
+  kable(digits = 2) %>% #round decimals
+  kable_styling()
+
+# Residuals
+chisq.test(label$Size, label$FormalProces)$residuals %>%
+  kable(digits = 3) %>% #round decimals
+  kable_styling()
+
+#Prove de Assumption
+cells_above <- sum(exp >= 5)
+total_cells <- length(exp)
+proportion <- (cells_above / total_cells) * 100
+
+cat("Percentage of Ei,j >= 5", proportion, "%\n")
+```
+At the residual results we can see how, if the formalProces were not associated with the size of the schools, there were 0.7, 1 and 0.8 more students than expected in the small, moderate and considerable group schools respectively that receive a FormalProcess and 2 less students in the large schools group. 
+
+5. **Conduct the test and make a decision about the plausibility of the alternative hypothesis.**
+ 
+```{r}
+chisq.test(label$Size, label$FormalProces)
+chi <- chisq.test(label$Size, label$FormalProces)
+```
+We also can conduct a deeper residual analysis to determine, in the case we accept the alternative hypothesis and there is at least one group different, one of the groups is different.
+
+```{r}
+plot.residuals <- chi$residuals %>% data.frame()
+ggplot(plot.residuals, aes(x=label.Size, y=label.FormalProces)) +
+       geom_raster(aes(fill=Freq)) +  scale_fill_viridis_c()
+
+size.by.fproces <- table(label$Size, label$FormalProces)
+rcompanion::pairwiseNominalIndependence(size.by.fproces, fisher = FALSE, gtest=FALSE) |> kable(digits = 3) %>%
+  kable_styling()
+```
+ With all this information we have strong evidence in favor of the alternative hypothesis (p = .001). In order to know what group present a different proportion from de rest we have conducted a residual analysis. In this analysis it has be found that the large group present strong evidence to be different from the rest (p.adj.Chisq = 0.014, 0.003, 0.003).
+ 
+# Confidence Interval Calc
+```{r}
+p <- 0.63
+n <- nrow(label)
+alpha <- 0.05 # 95% confidence
+
+se <- sqrt(p * (1 - p) / n)
+
+z <- qnorm(1 - alpha/2)
+
+CI_l <- p - z * se
+CI_u <- p + z * se
+
+CI <- c(CI_l, CI_u)
+CI
+```
+
+
+
+6. **Write a conclusion in context of the problem that includes a point estimate, confidence interval, and p-value.**
+
+These observations show how larger educational institutions are significantly more likely to provide formal processes for the parents, with a proportion of 63%. This result is evidenced at a 95% confidence level with a CI of 61.1% - 64.9% and a p-value of 0.001, giving significance to the model. These results demonstrate the importance of the size of the institutions when comparing and modeling variables. We could either continue comparing indexed variables or rescale them based on the size of the schools they represent to avoid the high standard deviations observed in previous analyses.
+
+\newpage
+ 
+# (Q ~ Q) Correlation Analysis
+
+
+
+1. **Identify response and explanatory variables**
+
+In this section, a comparison between two quantitative variables will be analyzed. The response or outcome variable will be the variable Insub, which has been discussed throughout this work; and the explanatory variable or covariate will be the variable Disciplinary (DISINS08), also mentioned in previous work. These two variables have been chosen because we already know that they have a linear relationship, which is necessary for the study that will be presented.
+2. **Visualize and summarise bivariate relationship** 
+
+```{r}
+y.bar <- mean(mydata$Insub, na.rm=TRUE)
+x.bar <- mean(mydata$Disciplinary, na.rm=TRUE)
+
+p <- ggplot(mydata, aes(x=Disciplinary, y=Insub)) + geom_point() + 
+  geom_hline(yintercept = y.bar) + 
+  geom_vline(xintercept = x.bar) + 
+  geom_point() + geom_smooth(col = "red")
+ggExtra::ggMarginal(p, type="histogram")
+
+cor(mydata$Disciplinary, mydata$Insub, use = "pairwise.complete.obs")
+
+ggpubr::ggscatter(mydata, x = "Disciplinary", y = "Insub",
+   ellipse = TRUE, mean.point = TRUE,
+   star.plot = TRUE)
+```
+
+
+```{r}
+  par(mfrow = c(2,2))
+  
+  g1 <- ggplot(SS_small, aes(x=Disciplinary, y=Insub)) + 
+        geom_point() + geom_smooth(col = "red") + 
+        ggtitle("Small Schools")
+  
+  g2 <- ggplot(SS_moderate, aes(x=Disciplinary, y=Insub)) + 
+        geom_point() + geom_smooth(col = "red") + 
+        ggtitle("Moderate Schools")
+  
+  g3 <- ggplot(SS_considerable, aes(x=Disciplinary, y=Insub)) + 
+        geom_point() + geom_smooth(col = "red") + 
+        ggtitle("Considerable Schools")
+  
+  g4 <- ggplot(SS_large, aes(x=Disciplinary, y=Insub)) + 
+        geom_point() + geom_smooth(col = "red") + 
+        ggtitle("Large Schools")
+  
+  g1 + g2 + g3 + g4 
+  
+  cor(SS_small$Disciplinary, SS_small$Insub, use = "pairwise.complete.obs")
+  cor(SS_moderate$Disciplinary, SS_moderate$Insub, use = "pairwise.complete.obs")
+  cor(SS_considerable$Disciplinary, SS_considerable$Insub, use = "pairwise.complete.obs")
+  cor(SS_large$Disciplinary, SS_large$Insub, use = "pairwise.complete.obs")
+```
+
+
+
+
+
+3. **Write the relationship you want to examine in the form of a research question using symbols and words.**
+
+**Null Hypothesis $H_{0}$:** There is no significant linear relationship between the number of acts of insubordination (Insub) and the level of disciplinary measures (Disciplinary) in schools, meaning that Pearson's correlation coefficient ($\rho$) is equal to 0.
+
+$H_{0}: \rho = 0$  
+
+**Alternative Hypothesis $H_{A}$:** There is a significant linear relationship between the number of acts of insubordination (Insub) and the level of disciplinary measures (Disciplinary) in schools, meaning that Pearson's correlation coefficient ($\rho$) is different from 0.
+
+$H_{A}: \rho \neq 0$   
+
+4. **State and justify the analysis model. Check assumptions.**
+
+  - Q ~ Q: check
+  - Central Limit Theorem: check
+  - Reasonable linear relation: check
+
+5. **Conduct the test and make a decision about the plausibility of the alternative hypothesis.**
+
+```{r}
+cor.test(mydata$Disciplinary, mydata$Insub)
+```
+The p-value is very small (p < .0001), there is evidence in favor of a non-zero correlation.
+
+6. **Write a conclusion in context of the problem that includes a point estimate, confidence interval, and p-value.**
+
+There was a statistically significant and strong correlation between the Disciplinary varaible (number of cases) and Insubordinations (number of cases) (r = 0.973, 95%CI .9708-.9749, p < .0001). The significant positive correlation shows that as the Disciplinary cases increase so does the Insubordination cases. These results suggest that 95% (95% CI: 94.25-95.04) of the variance in Insub can be explained by the numer of Disciplinary cases recorded.
+
+If we examine the Pearson coefficients obtained in the model of variables indexed by size, we can see that the results show a high and positive correlation similar between the 2 varaibles regardedless by Size .
+
+
+
+
+This level of correlation is stronger in those categories that have a greater volume within the dataset. The greater the degrees of freedom (for samples from the same population), the more confident our model will be, and therefore, its correlation coefficient will be more likely. Thus, those samples that represent a larger volume of the dataset have coefficients very close to that of the overall model (without indexing my size).
+
+
+

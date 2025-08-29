@@ -1,0 +1,321 @@
+---
+title: "Poster Preparation"
+author: "Pablo Herrador"
+format: html
+editor: visual
+---
+
+```{r}
+library(sjPlot);
+library(ggpubr);
+library(gtsummary)
+library(performance)
+library(ggplot2)
+library(ggExtra)
+library(kableExtra)
+library(dplyr);
+library(broom);
+library(knitr)
+library(car)
+library(leaps) 
+library(vcd)
+library(scales); 
+library(gridExtra); 
+library(ggdist);
+library(here);
+
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+```
+
+# Univaraite Descriptions
+
+```{r}
+mydata_noNA <- na.omit(mydata)
+```
+
+## Univariate Description Response (Insubordination)
+
+```{r}
+ gghistogram(mydata, x = "Insub",
+             add = "mean",
+             fill = "skyblue",
+             add_density = TRUE,
+             xlab = "ln Insub",
+             ylab = "Frequency",
+             title = "Number of Insubordinations After Log Tranform") +
+             ggtitle("Number of Insubordinations After Log Tranform")
+summary(mydata$Insub)
+summary_stats <- as.data.frame(t(summary(mydata$Insub)))
+colnames(summary_stats) <- "Value"
+summary_stats
+```
+
+## Univariate Description Explanatory
+
+### Disciplinary
+
+```{r}
+gghistogram(mydata, x = "Disciplinary",
+             add = "mean",
+             fill = "skyblue",
+             add_density = TRUE,
+             xlab = "ln Disciplinary",
+             ylab = "Frequency",
+             title = "Number of Disciplinary Actions After Log Tranform") +
+             ggtitle("Number of Disciplinary Actions After Log Tranform")
+summary(mydata$Disciplinary)
+```
+
+### FormalProcess
+
+```{r}
+sjPlot::plot_frq(mydata$FormalProces) +
+  xlab("") +
+  ylab("Frequency") + 
+  ggtitle("Distribution of FormalProces Responses")
+summary(mydata$FormalProces)
+```
+
+### Program
+
+```{r}
+sjPlot::plot_frq(mydata$Program)+
+  xlab("") +
+  ylab("Frequency") + 
+  ggtitle("Distribution of Program Responses")
+summary(mydata$Program)
+```
+
+### Participations
+
+```{r}
+sjPlot::plot_frq(mydata$Participations)+xlab(" ")+
+  ylab("Frequency") + 
+  ggtitle("Distribution of Participations Responses") 
+class(mydata$Participations)
+summary(mydata$Participations)
+```
+
+### Size
+
+```{r}
+
+sjPlot::plot_frq(mydata$Size, 
+                   title = "Size Distribution") +
+                   xlab("response")
+summary(mydata$Size)
+```
+
+## Bivariate Inference
+
+### Participations
+
+```{r}
+ggplot(mydata, aes(x=Insub, y=Participations, fill=Participations)) + 
+      stat_slab(alpha=.5, justification = 0) + 
+      geom_boxplot(width = .2,  outlier.shape = NA) + 
+      geom_jitter(alpha = 0.5, height = 0.05) +
+      stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+      ggtitle("Insubordinations ~ Participations") +
+      theme_bw() + 
+      labs(x="Insub", y = "Participations") + 
+      theme(legend.position = "none")
+
+result <- mydata %>% 
+  group_by(Participations) %>% 
+  summarize(
+    n      = n(), 
+    mean   = round(mean(Insub, na.rm = TRUE), 3), 
+    median = round(median(Insub, na.rm = TRUE), 3), 
+    sd     = round(sd(Insub, na.rm = TRUE), 3), 
+    IQR    = round(IQR(Insub, na.rm = TRUE), 3)
+  )
+print(result, n = Inf, width = Inf)
+View(result)
+```
+
+Anova and POS-OC Turkey
+
+```{r}
+ANOVA_1 <- aov(Insub ~ Participations, data = mydata) 
+
+anova_1 <- anova(ANOVA_1)
+
+SSG_1 <- anova_1$`Sum Sq`[1]
+SSE_1 <- anova_1$`Sum Sq`[2]
+
+
+R2_1 <- (SSG_1 * 100) / (SSG_1 + SSE_1)
+
+anova_1
+
+R2_1
+```
+
+```{r}
+TukeyHSD(aov(Insub ~ Participations, data=mydata))
+```
+
+### Size
+
+```{r}
+ggplot(mydata, aes(x=Insub, y=Size, fill=Size)) + 
+      stat_slab(alpha=.5, justification = 0) + 
+      geom_boxplot(width = .2,  outlier.shape = NA) + 
+      geom_jitter(alpha = 0.5, height = 0.05) +
+      stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+      ggtitle("Insubordinations ~ Size") +
+      theme_bw() + 
+      labs(x="Insub", y = "Size") + 
+      theme(legend.position = "none")
+
+mydata %>% 
+  group_by(Size) %>% 
+  summarize(n=n(), 
+            mean   = mean(Insub, na.rm = TRUE), 
+            median = median(Insub, na.rm = TRUE), 
+            sd     = sd(Insub, na.rm = TRUE), 
+            IQR    = IQR(Insub, na.rm = TRUE))
+```
+
+Anova and POS-OC Turkey
+
+```{r}
+ANOVA_2 <- aov(Insub ~ Size, data = mydata) 
+
+anova_2 <- anova(ANOVA_2)
+
+SSG_2 <- anova_2$`Sum Sq`[1]
+SSE_2 <- anova_2$`Sum Sq`[2]
+
+
+R2_2 <- (SSG_2 * 100) / (SSG_2 + SSE_2)
+
+anova_2
+
+R2_2
+```
+
+```{r}
+TukeyHSD(aov(Insub ~ Size, data=mydata))
+```
+
+### FormalProces
+
+```{r}
+ggviolin(mydata, 
+  x="FormalProces", y = "Insub", 
+  color = "FormalProces", add = c("mean", "boxplot"))
+```
+
+```{r}
+summary_QB <- mydata %>%
+  group_by(FormalProces) %>%
+  summarise(mean_insub = mean(Insub, na.rm = TRUE),
+            sd_insub = sd(Insub, na.rm = TRUE),
+            var_insub = var(Insub, na.rm = TRUE),
+            iqr_insub = IQR(Insub, na.rm = TRUE),
+            min_insub = min(Insub, na.rm = TRUE),
+            max_insub = max(Insub, na.rm = TRUE),
+            count = n())
+
+print(summary_QB)
+```
+
+```{r}
+t.test(Insub ~ FormalProces, data=mydata)
+```
+
+### Program
+
+```{r}
+ggviolin(mydata_noNA, 
+  x="Program", y = "Insub", 
+  color = "Program", add = c("mean", "boxplot"))
+
+summary_QB2 <- mydata_noNA %>%
+  group_by(Program) %>%
+  summarise(mean_insub = mean(Insub, na.rm = TRUE),
+            sd_insub = sd(Insub, na.rm = TRUE),
+            var_insub = var(Insub, na.rm = TRUE),
+            iqr_insub = IQR(Insub, na.rm = TRUE),
+            min_insub = min(Insub, na.rm = TRUE),
+            max_insub = max(Insub, na.rm = TRUE),
+            count = n())
+
+print(summary_QB2)
+
+t.test(Insub ~ Program, data=mydata_noNA)
+```
+
+### Disciplinary
+
+```{r}
+y.bar <- mean(mydata$Insub, na.rm=TRUE)
+x.bar <- mean(mydata$Disciplinary, na.rm=TRUE)
+
+p <- ggplot(mydata, aes(x=Disciplinary, y=Insub)) + geom_point() + 
+  geom_hline(yintercept = y.bar) + 
+  geom_vline(xintercept = x.bar) + 
+  geom_point() + geom_smooth(col = "red")
+ggExtra::ggMarginal(p, type="histogram")
+
+cor(mydata$Disciplinary, mydata$Insub, use = "pairwise.complete.obs")
+
+ggplot(mydata, aes(x=Disciplinary, y=Insub)) + geom_point() + 
+  geom_hline(yintercept = y.bar) + 
+  geom_vline(xintercept = x.bar) + 
+  geom_point() + geom_smooth(col = "red") +
+  facet_wrap( ~ Size)
+
+ggplot(mydata, aes(x=Disciplinary, y=Insub)) + geom_point() + 
+  geom_hline(yintercept = y.bar) + 
+  geom_vline(xintercept = x.bar) + 
+  geom_point() + geom_smooth(col = "red") +
+  facet_wrap( ~ Participations)
+```
+
+## Extra multivariate Comparatives
+
+```{r}
+ggplot(mydata, aes(x = Insub, fill = as.factor(FormalProces))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Density Insub vs FormalProces", fill = "FormalProces") +
+  facet_wrap(~Size) +
+  theme_minimal()
+
+ggplot(mydata, aes(x = Insub, fill = as.factor(FormalProces))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Density Insub vs FormalProces", fill = "FormalProces") +
+  facet_wrap(~Participations) +
+  theme_minimal()
+
+
+ggplot(mydata_noNA, aes(x = Insub, fill = as.factor(Program))) +
+  geom_density(alpha = 0.5) +  
+  labs(title = "Density Insub vs Program", fill = "Program") +
+  facet_wrap(~Size) +
+  theme_minimal()
+
+ggplot(mydata_noNA, aes(x = Insub, fill = as.factor(Program))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Density Insub vs Program", fill = "Program") +
+  facet_wrap(~Participations) +
+  theme_minimal()
+```
+
+```{r fig.width=10, fig.height=10}
+mydata %>%
+  select(Insub, Disciplinary, Program, Size) %>% 
+  na.omit() %>% 
+  ggplot(aes(x=Disciplinary, y=Insub)) +  # No asignamos color aquí para los puntos
+  geom_smooth(aes(color=Program)) +  # Mantén el color de la línea de tendencia según Program
+  geom_point(color = "black") +  # Establece los puntos en negro
+  theme_bw() +
+  facet_grid(Size ~ Program) + 
+  labs(title = "Insubordination vs Disciplinary by School Size and Program variable",
+       x = "Disciplinary",
+       y = "Insubordination",
+       color = "Program Implementation") +  # Leyenda para el color de la línea
+  theme(legend.position = "bottom")
+```

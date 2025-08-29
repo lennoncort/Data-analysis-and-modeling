@@ -1,0 +1,65 @@
+---
+title: "MLM and GLM"
+format: html
+editor: visual
+---
+
+```{r}
+library(ggplot2); 
+library(dplyr); 
+library(gtsummary)
+library(performance)
+library(qqplotr);
+library(broom);
+library(knitr)
+library(kableExtra)
+library(dotwhisker)
+
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+```
+
+# MLM
+
+## Fitting the Model
+
+```{r}
+summary(mydata$Size)
+```
+
+```{r}
+model1 <- lm(Insub ~ Disciplinary + Size, data = mydata)
+summary(model1)
+confint(model1)
+```
+
+### One Binary Outcome
+
+```{r}
+model2 <- lm(Insub ~ Disciplinary + FormalProces, data = mydata)
+summary(model2)
+confint(model2)
+```
+
+### Cathegorical Predictors
+
+```{r}
+#table(mydata$Participations)
+
+lm(Insub ~ Disciplinary + Participations, data = mydata) |> summary()
+```
+
+```{r}
+model3 <- lm(Insub ~ Disciplinary + Participations, data = mydata) |> tbl_regression()
+```
+
+### Presenting Results
+
+```{r}
+tidy(model3) |> kable(digits=3) |>
+    kable_styling(full_width = FALSE) |>
+  row_spec(0, bold = TRUE, background = "gray", color = "white")
+```
+
+```{r}
+dwplot(model3)
+```

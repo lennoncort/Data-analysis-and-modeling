@@ -1,0 +1,3 @@
+"0","sjPlot::plot_frq(mydata$Participations)+xlab("" "")+"
+"0","  ylab(""Frequency"") + "
+"0","  ggtitle(""Distribution of Participations Responses"") "

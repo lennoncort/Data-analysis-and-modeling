@@ -1,0 +1,19 @@
+"0","    "
+"0","  "
+"0","gghistogram(mydata_no_outliers, x = ""DISINS08"", "
+"0","               add = ""mean"", "
+"0","               fill = ""lightgreen"", "
+"0","               add_density = TRUE, "
+"0","               xlab = ""Disciplinary cases"","
+"0","               ylab = ""Frecuency"","
+"0","               title = ""Disciplinary"") +"
+"0","               ggtitle(""Disciplinary distribution"")"
+"2","Aviso:"
+"2"," Using `bins = 30` by default. Pick better value with the argument `bins`.
+"
+"2","Aviso:"
+"2"," [38;5;255m`geom_vline()`: Ignoring `mapping` because `xintercept` was provided.[39m
+"
+"2","Aviso:"
+"2"," [38;5;255m`geom_vline()`: Ignoring `data` because `xintercept` was provided.[39m
+"

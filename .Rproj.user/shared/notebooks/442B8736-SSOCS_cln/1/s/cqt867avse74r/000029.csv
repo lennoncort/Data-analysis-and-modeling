@@ -1,0 +1,8 @@
+"0","mydata <- mydata %>%"
+"0","  rename(FormalProces=C0190) %>%"
+"0","  rename(Participation=C0196) %>%"
+"0","  rename(Insub=C0508)"
+"0","mydata_no_outliers <- mydata_no_outliers %>%"
+"0","  rename(FormalProces=C0190) %>%"
+"0","  rename(Participation=C0196) %>%"
+"0","  rename(Insub=C0508)"

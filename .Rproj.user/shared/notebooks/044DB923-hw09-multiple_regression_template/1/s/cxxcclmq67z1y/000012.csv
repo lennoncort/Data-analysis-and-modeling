@@ -1,0 +1,14 @@
+"0","plot3 <- mydata %>%"
+"0","  select(Insub, Disciplinary, FormalProces) %>% na.omit() %>% "
+"0","  ggplot(aes(x=Disciplinary, y=Insub, color = FormalProces)) + "
+"0","  geom_smooth() + geom_point() + "
+"0","  theme_bw()  + "
+"0","   theme(legend.position = ""bottom"")"
+"0",""
+"0","ggMarginal(plot3, type = ""density"", "
+"0","           groupColour = TRUE,"
+"0","           groupFill = TRUE)"
+"1","[38;5;255m`geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = ""cs"")'[39m
+"
+"1","[38;5;255m`geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = ""cs"")'[39m
+"

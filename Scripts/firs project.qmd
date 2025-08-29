@@ -1,0 +1,27 @@
+---
+title: "first project"
+author: "Pablo"
+format: html
+editor: visual
+---
+
+```{r}
+ool<- load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+```
+
+1.  We upload de data and install de library to use %\>%
+
+```{r}
+# Load libraries
+library(dplyr)
+ool<- load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+
+# Read in the data 
+#raw2 <- read.delim("C:/MATH 615/Data/SSOCS_raw.rdata", 
+#                  sep="\t",  header=TRUE) %>%
+  # convert all variable names to lowercase
+ # janitor::clean_names()
+
+# Select only the variables that I am interested in
+mydata  <- ool %>% select(C0228)
+```

@@ -1,0 +1,2 @@
+"0","hist(mydata$DISINS08, main = ""Disciplinary"", xlab = ""DISINS08"", "
+"0","               col = ""lightgreen"", border = ""black"")"

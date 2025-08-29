@@ -1,0 +1,4 @@
+"0","label <- clean %>% "
+"0","  mutate(Participation = factor(Participation, levels = c(1, 2, 3, 4, 5), labels = c(""0-25%"", ""26-50%"",""51-75%"",""76-100%"",""school does not offer""))) %>%"
+"0","  mutate(FormalProcess = factor(C0190, levels = c(1, 0), labels = c(""Yes"", ""No""))) %>%"
+"0","  mutate(Disciplinary = SSOCS08$DISINS08)"

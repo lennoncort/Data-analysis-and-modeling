@@ -1,0 +1,7 @@
+"0","mydata <- mydata %>%"
+"0","  select(Insub, Participations, FormalProces, Size, VioPol, Removals, Disciplinary,GenProblems)"
+"0",""
+"0","mydata_no_outliers <- mydata_no_outliers %>%"
+"0","  select(Insub, Participations, FormalProces, Size, VioPol, Removals, Disciplinary)"
+"0",""
+"0","save(mydata, mydata_no_outliers, SS_considerable, SS_large, SS_moderate, SS_small, file=here::here(""C:/MATH 615/Data/SSOCS_cln.rdata""))"

@@ -1,0 +1,244 @@
+---
+title: "Assessing the Influence of Parental Involvement in U.S. Educational Institutions on Reducing School Violence"
+format:
+  tandf-pdf:
+    keep-tex: true
+    header-includes: |
+      \usepackage{titling}
+      \pretitle{\begin{center}\LARGE}
+      \posttitle{\end{center}}
+  tandf-html: default
+author:
+  - name: Herrador Sanchez de Murga, Pablo Manuel
+    email: pmherradorsanchezd@csuchico.edu
+    affiliations:
+      - name: California State University, Chico
+        department: Department of Mathematics and Statistics
+bibliography: bibliography.bib  
+---
+
+```{r, echo = FALSE, include = FALSE}
+library(sjPlot);
+library(ggpubr);
+library(gtsummary)
+library(performance)
+library(ggplot2)
+library(ggExtra)
+library(kableExtra)
+library(dplyr);
+library(knitr)
+library(ggdist);
+library(here);
+
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+mydata <- mydata %>%
+  select(Insub, Participations, Disciplinary, FormalProces, Size, Program)
+mydata_nNA <- na.omit(mydata)
+```
+
+# Introduction & Backround {#sec-intro}
+
+Crime and violent behaviors are pressing issues in American schools. More and more measures are being implemented to prevent these tragic events, such as shootings, assaults, bullying, etc. 
+
+One of the aspects that could be key in reducing this type of event in educational institutions is the active involvement of parents in the educational development of students.
+
+There are numerous studies focused on both the factors that contribute to the emergence of criminal behaviors in schools and those that help reduce them, such as “Indicators of School Crime and Safety” (Wang, K., Chen, Y., Zhang, J., and Oudekerk, B.A., 2020), a work that is part of the literary context of our study. This article focuses in scholar security and crime in the schools of US, highlighting the importance of school being safe environment for learning and free of violence. Each incident of violence not only affects the individuals involved, but also the school environment and the community.  
+
+Regarding the effect of family presence in educational institutions, studies like “Crime, Violence, Discipline, and Safety in U.S. Public Schools” (Diliberti, M., Jackson, M., Correa, S., and Padgett, Z., 2019) or “Parental Involvement vs. Parental Engagement” (E. Casey, 2023) delve into the role families play in the school environment and how positive or negative behavior within that community affects the emergence of criminal behaviors. The latter highlights how collaboration between school staff, students and families can foster a non-violent school environment, noting that the active involvement of parents is key to preventing and reducing violence in schools.
+
+With this study, we aim to compare the frequency of different types of criminal behaviors and how the measures taken affect their growth.
+
+Specifically, one of the measures we wish to highlight is the active participation of families in schools; whether it be their presence at school meetings, a direct relationship with each student’s parents, or their behavior in response to the school’s recommendations. Through this, we aim to observe how greater parental involvement in schools successfully reduces the occurrence of criminal behaviors.
+
+Currently, there are studies that address this question, and some provide a positive response to the thesis we propose. However, some of them are outdated.
+
+Thus, this work seeks to answer the following questions:
+
+-   Does the presence of the student’s parents, such formal process for parental inputs; participations in school events, etc, help to prevent the presence of insubordination cases in school institutions?
+
+-   How does the size of the schools affect the frequency of cases of insubordination?
+
+# Study Design and Data collection
+
+To answer these questions we have used the following data collections:
+
+The aggregated data collected comes from 2008 School Survey on Crime and Safety EDAT (SSOCS:2008).
+
+The data collection for the 2007–08 School Survey on Crime and Safety (SSOCS) was managed by the National Center for Education Statistics (NCES) and conducted by the U.S. Census Bureau, with funding from the Office of Safe and Drug-Free Schools of the U.S. Department of Education. 
+
+The survey targeted 3,484 public schools, with questionnaire packets sent to 3,367 schools. A total of 2,560 schools responded, resulting in a 77.2% weighted response rate. Data were collected between February 25, 2008, and June 17, 2008. The survey gathered annual data on crime and safety from school principals and administrators, focusing on school characteristics, crime relationships, and prevention programs and policies.
+
+# Data Preparation and Statistical Analysis Methods.
+
+## Variable Selection
+
+In order to address the main thesis of this study, the following variables were used:
+
+As a response variable, we have used Insubordinations, a quantitative variable which represents the total number of insubordinations recorded by each school institution.
+
+The following explanatory variables have been used:
+
+-   Disciplinary: it is a quantitative variable that represents the total number of disciplinary actions recorded for insubordination.
+
+-   FormalProces: it is a binary variable that represents the if schools do a formal process to obtain parental input (yes (1) or no (0)).
+
+-   Program: it is a binary variable that represents if schools provide programs where the presence of parents is involved.
+
+-   Participations: this is a categorical variable with frequency groups ('0-25%', '26-50%', '51-75%', '76-100%', and 'school does not offer') that represents the frequency of parent´s participation in school activities.
+
+-   Size is a categorical variable that groups the different educational centers. Thus, we find 4 groups ("small", "moderate", "considerable", "large"), which correspond to the volume of students ("\<300", "300-499", "500-999", "\>1000") respectively.
+
+On the other hand, due to the wide variability of the data in the quantitative variables (Insubordination and Disciplinary), they were transformed with natural logarithms. After exploratory analyses, all observations with 0 recorded cases have been eliminated due to the bimodal nature of the models, as this observations showed different behavior from the predicted data.
+
+### School Size as a Confounding Variable
+
+The variable ‘Size’ classifies schools into four groups according to the number of students, representing the size of the institution. This variable has the potential to act as a confounding variable in the analysis, as the size of schools can directly influence the incidence of school violence and the implementation of security measures.
+
+For example, larger schools tend to face greater discipline challenges and have different resources and policies compared to other variables in the study, such as the impact of parental involvement on violence reduction. Therefore, it is crucial schools. This may alter the relationships between to adjust or control for this variable to avoid bias and ensure the validity of the findings.
+
+## Model Building
+
+Once the variables for our study were identified, both the response variable "Insubordinations" and the explanatory variables were prepared for statistical analysis to assess their viability. ANOVA tests were conducted on the categorical variables (Participations and Size) to check for significant differences between groups. The tests confirmed their relevance for model inclusion. A t-test for the binary variables (Training, Formal Process, Program) revealed that "Training" showed no significant differences, while "Formal Process" showed promising results. Despite the borderline significance of the "Program" variable, it was included in the final model for further analysis.
+
+# Results
+
+## Differences Between Participation Groups
+
+The Tukey post-hoc test revealed that the group where most parents participate in school activities is significantly different from the others, except for the group labeled "School does not offer.“
+
+On average, the number of insubordination cases in the group with the highest parental participation is lower by 48, 58 , and 86 cases of insubordination compared to the groups with 51-75%, 0-25%, and 26-50% parental participation, respectively.
+
+```{r fig1, echo=FALSE, warning=FALSE}
+ggplot(mydata, aes(x=Insub, y=Participations, fill=Participations)) + 
+      stat_slab(alpha=.5, justification = 0) + 
+      geom_boxplot(width = .2,  outlier.shape = NA) + 
+      geom_jitter(alpha = 0.5, height = 0.05) +
+      stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+      ggtitle("Distribution of Insubordinations cases by Participation Group") +
+      theme_bw() + 
+      labs(x=" Log Insubordination", y = "Frequency of Participations") + 
+      theme(legend.position = "none")
+```
+
+\*\*Figure 1\*\*: Distribution of Insubordinations cases by Participation Group where the variable Insubordination has been tranformed with natural logarithms. Source: Data from mydata dataset.
+
+Figure 1 shows that the higher the frequency of parental participation in school events, the lower the mean number of cases of insubordination. It should be noted that the values on the x-axis do not correspond to the means discussed in this section since the response variable transformed by natural logarithms has been used for the graphical representation.
+
+## Model Results
+
+```{r, echo = FALSE, include = FALSE}
+model_1 <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program + Size, data = mydata_nNA)
+
+theme_gtsummary_journal(journal = "jama")
+theme_gtsummary_compact()
+
+tbl1 <- model_1 |> 
+  tbl_regression(intercept = TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+tbl1 <- tbl1 |> 
+  modify_table_body(
+    ~ .x |> 
+      mutate(
+        `Interpretation Values` = case_when(
+          !is.na(estimate) ~ (exp(estimate) - 1) * 100, 
+          TRUE ~ NA_real_ 
+        )
+      )
+  ) |> 
+  modify_header(
+    `Interpretation Values` = "**Interpretation Values**" 
+  )
+
+final_table3 <- tbl_merge(
+  tbls = list(tbl1),
+  tab_spanner = c("**Model Results**")
+) |> 
+  modify_table_body(~ .x |> dplyr::arrange(row_type == "glance_statistic")) |> 
+  modify_caption("**Model Comparison**")
+```
+
+The analysis conducted with the models presented assesses how various school characteristics affect the levels of incidents of insubordination (Insub). The estimated coefficients and their interpretations are highlighted below:
+
+The coefficient associated with the continuous variable Disciplinary is 0.92(0.90,0.94), with a p\<0.001, indicating a highly significant effect. This means that for each unit percentage increase in disciplinary cases recorded, an average increase of 151% is expected in the cases of insubordination..
+
+For the School Size confounder variable, it can be observed that the two groups of schools with the largest number of students present significant coefficients, where the group with the largest number of students shows a coefficient of 0.23(0.14, 0.33), indicating a statistically significant increase (p\<0.01) of 26.5% in the number of cases of insubordination with respect to the group with the smallest number of students.
+
+The coefficient for Program = yes (-0.07(-0.14, -0.01)) indicates a reduction of the 6.6% of insubordination cases, with p=0.073. This suggests that the implementation of the program is associated with a significant percentage reduction in the levels of insubordination of compared to schools that do not implement the program. This finding indicates that the program has a positive impact on decreasing incidents of insubordination.
+
+Parental Participation: High levels of participation (76-100%), with a coefficient of -0.04(-0.14,-0.06) an a p=0.38, suggest a reduction in the number of insubordination cases by 4.35%, while intermediate levels (51, 75%) lead to a reduction of 3.25%. The total lack of participation has the largest negative impact, with a reduction of 5.40%.
+
+Formal Process: Although less impactful, they contribute to a slight reduction of 0.94% with a coefficient of -0.01(-0.06,0.04) and p=0.73.
+
+```{r, echo=FALSE, results="asis", message=FALSE, warning=FALSE,include = TRUE}
+final_table3
+```
+
+# Discussion
+
+Variables related to parental participation have a significant impact on reducing insubordination in schools. Overall, promoting active parental participation through programs and organized mechanisms is a key strategy to decrease disruptive behaviors in the school environment due to its behavior and significance level.
+
+This study highlights the crucial role of families in shaping student behavior and well-being. Programs that increase parental involvement in schools foster safer environments, support healthier childhood development, and positively influence societal behavior. Future research could explore which types of programs are most effective in addressing problematic behaviors. Additionally, including a variable to account for the predominant socioeconomic group in each school could enhance the analysis. Socioeconomic factors are frequently cited in the literature as pivotal in understanding population behavior, complementing the inclusion of the Size variable in this study.
+
+## Model Limitations
+
+In terms of generability, this results apply to schools with diverse sizes, demographics, and varying levels of parental involvement programs. As this is an observational study, findings reflect associations and do not establish causality.
+
+Certain factors have not been taken into account that could be useful in analyzing the variables, such as Socioeconomic status, teacher training, and community crime rates could also influence school violence but were not included in the model.
+
+In terms of model assesment, this model meets the conditions of linearity and normality of the residuals (except for a non-linear behavior in the right extreme of the residuals). The heteroscedasticity condition is not met because the variance follows a decreasing and not a constant trend. Collinearity analysis shows positive results, showing that the explanatory variables present low levels of collinearity between them.
+
+# References
+
+1.  Ruddy, S.A., Neiman, S., Hryczaniuk, C.A., Thomas, T.L., and Parmer, R.J. (2010). 2007–08 School Survey on Crime and Safety (SSOCS) Survey Documentation for Public-Use Data File Users (NCES 2010-307). National Center for Education Statistics, Institute of Education Sciences, U.S. Department of Education. Washington, DC.
+2.  Diliberti, M., Jackson, M., Correa, S., and Padgett, Z. (2019). Crime, Violence, Discipline, and Safety in U.S. Public Schools: Findings From the School Survey on Crime and Safety: 2017–18 (NCES 2019-061). U.S. Department of Education. Washington, DC: National Center for Education Statistics. 
+3.  The Annie E. Casey Foundation. (2023, February 1). Parental involvement vs. Parental engagement. The Annie E. Casey Foundation.
+4.  Wang, K., Chen, Y., Zhang, J., and Oudekerk, B.A. (2020). Indicators of School Crime and Safety: 2019 (NCES 2020-063/NCJ 254485). National Center for Education Statistics, U.S. Department of Education, and Bureau of Justice Statistics, Office of Justice Programs, U.S. Department of Justice. Washington, DC.
+
+# Appendix
+
+```{r echo=TRUE, results='hide', eval=FALSE}
+model_1 <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program + Size, data = mydata_nNA)
+
+theme_gtsummary_journal(journal = "jama")
+theme_gtsummary_compact()
+
+tbl1 <- model_1 |> 
+  tbl_regression(intercept = TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma, AIC, BIC, nobs))
+
+tbl1 <- tbl1 |> 
+  modify_table_body(
+    ~ .x |> 
+      mutate(
+        `Interpretation Values` = case_when(
+          !is.na(estimate) ~ (exp(estimate) - 1) * 100, 
+          TRUE ~ NA_real_ 
+        )
+      )
+  ) |> 
+  modify_header(
+    `Interpretation Values` = "**Interpretation Values**" 
+  )
+
+final_table3 <- tbl_merge(
+  tbls = list(tbl1),
+  tab_spanner = c("**Model Results**")
+) |> 
+  modify_table_body(~ .x |> dplyr::arrange(row_type == "glance_statistic")) |> 
+  modify_caption("**Model Comparison**")
+
+final_table3
+```
+
+```{r echo=TRUE, results='hide', eval=FALSE}
+ggplot(mydata, aes(x=Insub, y=Participations, fill=Participations)) + 
+      stat_slab(alpha=.5, justification = 0) + 
+      geom_boxplot(width = .2,  outlier.shape = NA) + 
+      geom_jitter(alpha = 0.5, height = 0.05) +
+      stat_summary(fun="mean", geom="point", col="red", size=4, pch=17) +
+      ggtitle("Distribution of Insubordinations cases by Participation Group") +
+      theme_bw() + 
+      labs(x=" Log Insubordination", y = "Frequency of Participations") + 
+      theme(legend.position = "none")
+```

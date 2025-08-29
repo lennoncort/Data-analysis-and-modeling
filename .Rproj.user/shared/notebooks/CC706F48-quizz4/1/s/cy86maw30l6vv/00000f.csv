@@ -1,0 +1,60 @@
+"0","library(ggplot2); "
+"2","RStudio Community is a great place to get help: https://community.rstudio.com/c/tidyverse
+"
+"0","library(dplyr); "
+"2","
+Attaching package: ‘dplyr’
+
+"
+"2","The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+"
+"2","The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+"
+"0","library(knitr); "
+"0","library(ggdist);"
+"0","library(scales); "
+"0","library(gridExtra); "
+"2","
+Attaching package: ‘gridExtra’
+
+"
+"2","The following object is masked from ‘package:dplyr’:
+
+    combine
+
+"
+"0","library(sjPlot); "
+"2","Install package ""strengejacke"" from GitHub (`devtools::install_github(""strengejacke/strengejacke"")`) to load all sj-packages at once!
+"
+"0","library(gtsummary);"
+"0","library(ggpubr)"
+"0","library(kableExtra)"
+"2","Registered S3 methods overwritten by 'htmltools':
+  method               from         
+  print.html           tools:rstudio
+  print.shiny.tag      tools:rstudio
+  print.shiny.tag.list tools:rstudio
+"
+"2","Registered S3 method overwritten by 'rmarkdown':
+  method         from
+  print.paged_df     
+"
+"2","
+Attaching package: ‘kableExtra’
+
+"
+"2","The following object is masked from ‘package:dplyr’:
+
+    group_rows
+
+"
+"0","ncbirths <- openintro::ncbirths"
+"0","ncbirths %>% "
+"0","  group_by(habit) %>% "
+"0","  summarize(mean=mean(weight))"

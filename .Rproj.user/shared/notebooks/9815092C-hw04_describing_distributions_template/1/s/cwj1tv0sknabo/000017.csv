@@ -1,0 +1,8 @@
+"0","gghistogram(mydata_no_outliers, x = ""C0508"", "
+"0","             add = ""mean"", "
+"0","             fill = ""skyblue"", "
+"0","             add_density = TRUE, "
+"0","             xlab = ""Insubordinations Cases"","
+"0","             ylab = ""Number of Schools"","
+"0","             title = ""After Filtering Outliers"") +"
+"0","  ggtitle(""Insubordination´s Distribution"")"

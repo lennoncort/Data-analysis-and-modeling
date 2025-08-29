@@ -1,0 +1,450 @@
+---
+title: "Data Load"
+author: "Pablo"
+format: html
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(here)
+library(dplyr)
+library(sjPlot)
+library(lattice)
+library(ggpubr)
+library(patchwork)
+
+
+raw <- load(here::here("C:/MATH 615/Data/SSOCS_raw.rdata"))
+
+mydata <- SSOCS08 %>%
+  select(C0190,C0196, C0194, C0192, C0508, FR_SIZE, SEC_FT, CRISIS08, VIOPOL08, C0510, DISINS08,PROBWK08)
+```
+
+# Binary Variable
+
+## C0194 "Program"
+
+-   Name in Codebook: C0194
+
+-   Explanation: Program involves parents at school
+
+    ```{r}
+      str(mydata$C0194)
+      summary(mydata$C0194)
+      class(mydata$C0194)
+      table(mydata$C0194, mydata$C0194, useNA="always")
+    ```
+
+```{r}
+mydata <- mydata %>%
+  mutate(C0194 = ifelse(C0194 == 2, 0, C0190))
+
+mydata <- mydata %>%
+  mutate(C0194 = factor(mydata$C0194, levels = c(0,1), labels = c("no", "yes")))  
+
+sjPlot::plot_frq(mydata$C0194, 
+                   title = "C0194") +
+                   xlab("response")
+  
+table(mydata$C0194, mydata$C0194, useNA = "ifany")
+str(mydata$C0194)
+summary(mydata$C0194)
+class(mydata$C0194)
+```
+
+## C0192 "Training"
+
+-   Name in Codebook: C0192
+
+-   Explanation: Provide training/assistance to parents
+
+```{r}
+  str(mydata$C0192)
+  summary(mydata$C0192)
+  class(mydata$C0192)
+  table(mydata$C0192, mydata$C0192, useNA="always")
+```
+
+```{r}
+mydata <- mydata %>%
+  mutate(C0192 = ifelse(C0192 == 2, 0, C0190))
+
+mydata <- mydata %>%
+  mutate(C0192 = factor(mydata$C0192, levels = c(0,1), labels = c("no", "yes")))  
+
+sjPlot::plot_frq(mydata$C0192, 
+                   title = "C0192") +
+                   xlab("response")
+  
+table(mydata$C0192, mydata$C0192, useNA = "ifany")
+str(mydata$C0192)
+summary(mydata$C0192)
+class(mydata$C0192)
+```
+
+## C0190 "FormalProces"
+
+-   Name in Codebook:
+
+-   Explanation:
+
+```{r}
+  str(mydata$C0190)
+  summary(mydata$C0190)
+  class(mydata$C0190)
+  table(mydata$C0190, mydata$C0190, useNA="always")
+```
+
+```{r}
+mydata <- mydata %>%
+  mutate(C0190 = ifelse(C0190 == 2, 0, C0190))
+
+mydata <- mydata %>%
+  mutate(C0190 = factor(mydata$C0190, levels = c(0,1), labels = c("no", "yes")))  
+
+sjPlot::plot_frq(mydata$C0190, 
+                   title = "C0190") +
+                   xlab("response")
+  
+table(mydata$C0190, mydata$C0190, useNA = "ifany")
+str(mydata$C0190)
+summary(mydata$C0190)
+class(mydata$C0190)
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(FormalProces=C0190)
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Training=C0192)
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Program=C0194)
+```
+
+# Cathegorical Variables
+
+## C0196 "Participations"
+
+-   Name in Codebook:
+
+-   Explanation:
+
+```{r}
+str(mydata$C0196)
+summary(mydata$C0196)
+class(mydata$C0196)
+table(mydata$C0196)
+```
+
+```{r}
+mydata <- mydata %>%
+  mutate(C0196=factor(C0196, levels = c(1, 2, 3, 4, 5), labels = c("0-25%","26-50%"   ,"51-75%","76-100%","school does not offer")))
+
+str(mydata$C0196)
+summary(mydata$C0196)
+class(mydata$C0196)
+table(mydata$C0196, mydata$C0196)
+
+ggplot(mydata, aes(x = C0196)) +
+  geom_bar(fill = "lightblue") +
+  labs(title = "Frecuency of C0196", x = "Groupos", y = "Frecuency") +
+  theme_minimal()
+
+boxplot(mydata$C0196)
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Participations=C0196)
+```
+
+# Quantitative Variables
+
+## DISINS08 "Disciplinary"
+
+```{r}
+str(mydata$DISINS08)
+class(mydata$DISINS08)
+summary(mydata$DISINS08)
+
+boxplot(mydata$DISINS08)
+```
+
+```{r}
+hist(mydata$DISINS08, main = "Disciplinary", xlab = "DISINS08", 
+               col = "lightgreen", border = "black")
+    
+  
+gghistogram(mydata_no_outliers, x = "DISINS08", 
+               add = "mean", 
+               fill = "lightgreen", 
+               add_density = TRUE, 
+               xlab = "Disciplinary cases",
+               ylab = "Frecuency",
+               title = "Disciplinary") +
+               ggtitle("Disciplinary distribution")
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Disciplinary = DISINS08)
+```
+
+## C0510 "Removals"
+
+-   Name in Codebook:
+
+-   Explanation:
+
+```{r}
+str(mydata$C0510)
+class(mydata$C0510)
+summary(mydata$C0510)
+
+boxplot(mydata$C0510)
+```
+
+```{r}
+hist(mydata$C0510, main = "Before Filtering Outliers", xlab = "C0510", 
+               col = "lightgreen", border = "black")
+    
+  
+gghistogram(mydata, x = "C0510", 
+               add = "mean", 
+               fill = "lightgreen", 
+               add_density = TRUE, 
+               xlab = "C0510", 
+               title = "Before Filtering Outliers") +
+               ggtitle("Before Filtering Outliers")
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Removals = C0510)
+```
+
+## VIOPOL08 "VioPol"
+
+-   Name in Codebook:
+
+-   Explanation:
+
+```{r}
+str(mydata$VIOPOL08)
+class(mydata$VIOPOL08)
+summary(mydata$VIOPOL08)
+
+boxplot(mydata$VIOPOL08)
+```
+
+```{r}
+hist(mydata$VIOPOL08, main = "Before Filtering Outliers", xlab = "VIOPOL08", 
+               col = "lightgreen", border = "black")
+    
+  
+gghistogram(mydata, x = "VIOPOL08", 
+               add = "mean", 
+               fill = "lightgreen", 
+               add_density = TRUE, 
+               xlab = "VIOPOL08", 
+               title = "Before Filtering Outliers") +
+               ggtitle("Before Filtering Outliers")
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(VioPol = VIOPOL08)
+```
+
+## PROBWK08 "GenProblems"
+
+-   Name in Codebook:
+
+-   Explanation: \# of types of problems that occur daily or at least once a week
+
+    ```{r}
+    str(mydata$PROBWK08)
+    class(mydata$PROBWK08)
+    summary(mydata$PROBWK08)
+
+    boxplot(mydata$PROBWK08)
+    ```
+
+    ```{r}
+    mydata <- mydata %>%
+      rename(GenProblems = PROBWK08)
+
+
+    ```
+
+## C0508 "Insub"
+
+-   Name in Codebook:
+
+-   Explanation:
+
+```{r}
+str(mydata$C0508)
+class(mydata$C0508)
+summary(mydata$C0508)
+```
+
+```{r}
+# Calculate Q1, Q3, and the IQR
+Q1 <- quantile(mydata$C0508, 0.25, na.rm = TRUE)
+Q3 <- quantile(mydata$C0508, 0.75, na.rm = TRUE)
+IQR <- Q3 - Q1
+
+# Define the limits for the outliers
+lower_bound <- Q1 - 0.1 * IQR
+upper_bound <- Q3 + 1.5 * IQR
+
+# Filter the outliers
+mydata_no_outliers <- mydata %>%
+ filter(C0508 >= lower_bound & C0508 <= upper_bound)
+```
+
+```{r}
+str(mydata$C0508)
+class(mydata$C0508)
+summary(mydata$C0508)
+
+str(mydata_no_outliers$C0508)
+class(mydata_no_outliers$C0508)
+summary(mydata_no_outliers$C0508)
+```
+
+```{r}
+par(mfrow = c(1,2))
+
+  hist(mydata$C0508, main = "Before Filtering Outliers", xlab = "C0508", 
+               col = "lightgreen", border = "black")
+      
+  hist(mydata_no_outliers$C0508, main = "After Filtering Outliers", 
+               xlab = "C0508", col = "lightblue", border = "black")
+  
+
+hist1 <-  gghistogram(mydata, x = "C0508", 
+               add = "mean", 
+               fill = "lightgreen", 
+               add_density = TRUE, 
+               xlab = "C0508", 
+               title = "Before Filtering Outliers") +
+               ggtitle("Before Filtering Outliers")
+    
+hist2 <-  gghistogram(mydata_no_outliers, x = "C0508", 
+               add = "mean", 
+               fill = "lightblue", 
+               add_density = TRUE, 
+               xlab = "C0508", 
+               title = "After Filtering Outliers") +
+               ggtitle("After Filtering Outliers")
+
+hist1 + hist2
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Insub = C0508)
+
+mydata_no_outliers <- mydata_no_outliers %>%
+  rename(Insub = C0508)
+```
+
+# Log Transformation of Q-Varaibles
+
+```{r}
+mydata <- mydata %>%
+  mutate(Disciplinary = ifelse(Disciplinary == 0, NA, log(Disciplinary)))
+mydata_no_outliers <- mydata_no_outliers %>%
+  mutate(Disciplinary = ifelse(Disciplinary == 0, NA, log(Disciplinary)))
+
+mydata <- mydata %>%
+  mutate(GenProblems = ifelse(GenProblems == 0, NA, log(GenProblems)))
+mydata_no_outliers <- mydata_no_outliers %>%
+  mutate(GenProblems = ifelse(GenProblems == 0, NA, log(GenProblems)))
+
+mydata <- mydata %>%
+  mutate(Insub = ifelse(Insub == 0, NA, log(Insub)))
+mydata_no_outliers <- mydata_no_outliers %>%
+  mutate(Insub = ifelse(Insub == 0, NA, log(Insub)))
+```
+
+# Size of the Sample
+
+## FR_SIZE "Size"
+
+```{r}
+str(mydata$FR_SIZE)
+class(mydata$FR_SIZE)
+summary(mydata$FR_SIZE)
+table(mydata$FR_SIZE, mydata$FR_SIZE)
+```
+
+```{r}
+mydata <- mydata %>%
+  mutate(FR_SIZE = factor(FR_SIZE, levels = c(1, 2, 3, 4), labels = c("<300","300-499", "500-999", ">1000")))
+
+class(mydata$FR_SIZE)
+table(mydata$FR_SIZE, mydata$FR_SIZE)
+```
+
+```{r}
+ggplot(mydata, aes(x = FR_SIZE)) +
+       geom_bar(fill = "orange") +
+       labs(title = "School Size", x = "Size Cathegoies", y = "Frequenzy") +
+       theme_minimal()
+
+boxplot(mydata$FR_SIZE)
+
+sjPlot::plot_frq(mydata$FR_SIZE, 
+                   title = "Size Distribution") +
+                   xlab("response")
+```
+
+```{r}
+mydata <- mydata %>%
+  rename(Size = FR_SIZE)
+mydata_no_outliers <- mydata_no_outliers %>%
+  rename(Size = FR_SIZE)
+```
+
+## Indexing
+
+```{r}
+SS_small <- mydata %>%
+  filter(Size == "small") %>%
+  select(Insub, Participations, FormalProces, VioPol, Removals, Disciplinary)
+
+SS_moderate <- mydata %>%
+  filter(Size == "moderate") %>%
+  select(Insub, Participations, FormalProces, VioPol, Removals, Disciplinary)
+
+SS_considerable <- mydata %>%
+  filter(Size == "considerable") %>%
+  select(Insub, Participations, FormalProces, VioPol, Removals, Disciplinary)
+
+SS_large <- mydata %>%
+  filter(Size == "large") %>%
+  select(Insub, Participations, FormalProces, VioPol, Removals, Disciplinary)
+
+```
+
+# Save Data
+
+```{r}
+mydata <- mydata %>%
+  select(Insub, Participations, FormalProces, Size, VioPol, Removals, Disciplinary,GenProblems, Training,Program)
+
+mydata_no_outliers <- mydata_no_outliers %>%
+  select(Insub, Participations, FormalProces, Size, VioPol, Removals, Disciplinary)
+
+save(mydata, mydata_no_outliers, SS_considerable, SS_large, SS_moderate, SS_small, file=here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+```

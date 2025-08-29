@@ -1,0 +1,248 @@
+---
+title: "Final Model"
+author: Pablo Herrador
+execute:
+  echo: true
+  warning: false
+  message: false
+format: 
+  pdf: 
+    toc: false
+---
+
+```{r}
+library(gtsummary)
+library(performance)
+library(ggplot2)
+library(ggExtra)
+library(kableExtra)
+library(dplyr);
+library(broom);
+library(knitr)
+library(car)
+library(leaps) 
+library(vcd)
+
+load(here::here("C:/MATH 615/Data/SSOCS_cln.rdata"))
+```
+
+# Defining Variables
+
+-   Let **C0508** ($y$) the cuantitative outcome that measures the number of insubordination cases in each school **(Insub)**. This varaible is very right skewed, and so has been lo-transformed as we seen in the last asignment, also 0 values have been removed.
+-   Let **DISINS08** ($x_{1}$) be the quantitative predictor variable that measures the amount of disciplinary actions recorded in each school **(Disciplinary)**. This also has been log-transformed. In general, eery quantitative varaible that we are using has been log-transformed due to their high right skew behabiour.
+
+```{=html}
+<!-- -->
+```
+-   Let $x_{2}$ be a binary indicator for provide training/assistance to parents, una nueva varaible no incluidahasta el momento (**C0192** in the codebook) la cual hemos llamado "Training"
+
+```{=html}
+<!-- -->
+```
+-   Let $x_{3,4,5,6}$ As a covariate or explanatory variable, the variable Participations (C0196 in the codebook) has been selected. This is a categorical variable with frequency groups ('0-25%', '26-50%', '51-75%', '76-100%', and 'school does not offer')
+
+    Thus, since this variable is divided into the 5 groups explained previously ('0-25%', '26-50%', '51-75%', '76-100%', and 'school does not offer')”), with 0-25% being the reference group, these will be the parameters of the new model:
+
+    -   Let $x_{3}=1$ when Size="26-50%", and 0 otherwise.
+    -   Let $x_{4}=1$ when Size="51-75%", and 0 otherwise.
+    -   Let $x_{5}=1$ when Size="76-100%", and 0 otherwise.
+    -   \- Let $x_{6}=1$ when Size="school does not offer", and 0 otherwise.
+
+```{=html}
+<!-- -->
+```
+-   Let **FR_SIZE** ($x_{7}$) be the Categorical predictor: Size of schools. This variable has a special feature in the model. It is a **moderator variable**, EXPLAIN
+
+$$ln(y) = \beta_{0} + \beta_{1}ln(x_{1}) + \beta_{2}x_{2}+ \beta_{3}x_{3}+ \beta_{4}x_{4} + \beta_{5}x_{5} + \beta_{6}x_{6} + \beta_{7}x_{1}x_{7} + \beta_{8}x_{2}x_{7} + \beta_{9}x_{3}x_{7} + \beta_{10}x_{4}x_{7} + \beta_11}x_{5}x_{7} + \beta_{12}x_{6}x_{7}$$
+
+# Visualize and describe the relationships.
+
+```{r}
+mydata <- mydata %>%
+  select(Insub, Training, Size, Participations, Disciplinary, FormalProces, Size, Program)
+
+summary(mydata)
+```
+
+```{r}
+mydata_nNA <- na.omit(mydata)
+```
+
+```{r}
+ggplot(mydata_nNA, aes(x = Size, fill = FormalProces)) +
+  geom_bar(position = "dodge") +
+  labs(title = "FormalProces vs Size", x = "Size", y = "Freq") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(mydata_nNA, aes(x = Insub, fill = as.factor(FormalProces))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Density Insub vs FormalProces", fill = "FormalProces") +
+  facet_wrap(~Size) +
+  theme_minimal()
+
+ggplot(mydata_nNA, aes(x = Insub, fill = as.factor(FormalProces))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Density Insub vs FormalProces", fill = "FormalProces") +
+  facet_wrap(~Participations) +
+  theme_minimal()
+```
+
+```{r}
+ggplot(mydata_nNA, aes(x = Insub, fill = as.factor(Training))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Density Insub vs Training", fill = "Training") +
+  facet_wrap(~Size) +
+  theme_minimal()
+
+ggplot(mydata_nNA, aes(x = Insub, fill = as.factor(Training))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Density Insub vs Training", fill = "Training") +
+  facet_wrap(~Participations) +
+  theme_minimal()
+```
+
+```{r}
+ggplot(mydata_nNA, aes(x = Insub, fill = as.factor(Program))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Density Insub vs Program", fill = "Program") +
+  facet_wrap(~Size) +
+  theme_minimal()
+
+ggplot(mydata_nNA, aes(x = Insub, fill = as.factor(Program))) +
+  geom_density(alpha = 0.5) +
+  labs(title = "Density Insub vs Program", fill = "Program") +
+  facet_wrap(~Participations) +
+  theme_minimal()
+```
+
+# Model Building
+
+# Fit the model and create a summary table.
+
+```{r}
+model_1 <- lm(Insub ~ FormalProces + Disciplinary + Participations  + Program + Size, data = mydata_nNA)
+# check sign of coefficients
+coef(model_1)
+confint(model_1)
+tidy(model_1)
+```
+
+```{r}
+model_2 <- lm(Insub ~ (FormalProces+ Participations + Disciplinary  + Program) * Size, data = mydata_nNA)
+coef(model_2)
+confint(model_2)
+tidy(model_2)
+```
+
+```{r}
+model_3 <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program, data = mydata_nNA)
+
+coef(model_3)
+confint(model_3)
+tidy(model_3)
+```
+
+```{r}
+summary(model_1)
+summary(model_2)
+summary(model_3)
+```
+
+```{r}
+theme_gtsummary_journal(journal = "jama")
+theme_gtsummary_compact()
+
+tbl1 <- model_1 |> 
+  tbl_regression(intercept = TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma,AIC, BIC, nobs))
+
+tbl2 <- model_2 |> 
+  tbl_regression(intercept = TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma,AIC, BIC, nobs))
+
+tblb <- model_b |> 
+  tbl_regression(intercept = TRUE) |> 
+  add_glance_table(include = c(adj.r.squared, sigma,AIC, BIC, nobs))
+
+
+tbl_merge(
+  tbls = list(tbl1, tbl2, tblb),
+  tab_spanner = c("**Model 1**","**Model 2**", "**Model b**")) |>
+  modify_table_body(~.x |>
+          dplyr::arrange(row_type == "glance_statistic"))
+```
+
+## Testing Size as a moderator
+
+```{r}
+anova(model_1, model_2, test = "Chisq")
+```
+
+```{r}
+model_a <- lm(Insub ~ FormalProces*Size + Participations + Disciplinary  + Program, data = mydata_nNA)
+
+model_b <- lm(Insub ~ FormalProces + Participations*Size + Disciplinary  + Program, data = mydata_nNA)
+
+model_c <- lm(Insub ~ FormalProces*Size + Participations*Size + Disciplinary + Program, data = mydata_nNA)
+
+model_d <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program, data = mydata_nNA)
+
+model_e <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program*Size, data = mydata_nNA)
+```
+
+```{r}
+anova(model_1, model_a, test = "Chisq")
+anova(model_1, model_b, test = "Chisq")
+anova(model_1, model_c, test = "Chisq")
+anova(model_1, model_d, test = "Chisq")
+anova(model_1, model_e, test = "Chisq")
+```
+
+```{r}
+#summary(model_c)
+#tidy(model_c)
+tbl_regression(model_c, intercept = TRUE)
+```
+
+# Variable Selection
+
+```{r}
+mydata_nNA <- na.omit(mydata)
+```
+
+```{r}
+null.model <- lm(Insub ~ 1, data = mydata_nNA)
+full.model <- lm(Insub ~ FormalProces + Participations + Disciplinary  + Program + Size, data = mydata_nNA)
+```
+
+## Forward Selection
+
+```{r}
+step(null.model, 
+     scope=list(lower=null.model, upper=full.model),
+     direction='forward', trace=1) |> summary()
+```
+
+## Backward Selection
+
+```{r}
+step(full.model, direction='backward', trace=1) |> summary()
+```
+
+## Stepwise
+
+```{r}
+step(null.model, 
+     scope=list(lower=null.model, upper=full.model),
+     direction='both', trace=1) |> summary()
+```
+
+#### Best Subsets
+
+```{r}
+oc.ht <- regsubsets(Insub ~ FormalProces + Participations + Disciplinary + Training + Program + Size, data=mydata_nNA)
+par(mfrow=c(1,3)) # set plotting window to be 1 row and 3 columns
+plot(oc.ht, scale='adjr2');plot(oc.ht, scale='bic');plot(oc.ht, scale='Cp')
+```

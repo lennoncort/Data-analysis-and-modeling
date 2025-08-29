@@ -1,0 +1,3 @@
+"0","ncbirths %>% "
+"0","  select(gender,lowbirthweight) %>%"
+"0","  tbl_summary(by = ""gender"")"
